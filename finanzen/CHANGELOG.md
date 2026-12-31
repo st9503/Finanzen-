@@ -1,3 +1,7 @@
+## 1.19.1
+
+- Leere App: Die Einstellungen öffnen sich beim ersten Start nicht mehr über einem schon begonnenen Import
+
 ## 1.19.0
 
 - Der Reiter „Urlaub“ heißt jetzt „Einmalig“ und hat einen zweiten Bereich für größere Ausgaben, zum Beispiel Hochzeit, Sanierung oder Auto

@@ -20,7 +20,7 @@ function versorger(A){const R=[...Object.entries(D.r?.f||{}).map(([s,p])=>[s,p])
  for(const b of A){if(b.karte||b.pp||b.fid||b.alt||D.r?.r?.[schluessel(b)]||b.a>0&&!b.u)continue;const w=worte(schluessel(b)),t=R.find(([v])=>v.some(x=>w.includes(x)));if(t){b.abr=t[1];b.k='h';b.u=false;b.g='abr'}}}
 // Bleibt bei einem Update der Seite erhalten
 const vals=()=>Object.fromEntries([...$('f').querySelectorAll('input,select')].map(i=>[i.id,i.type==='checkbox'?i.checked:i.value]));
-{let t=setInterval(()=>{if(window.fin.gesperrt)clearInterval(t);if(window.fin.person){clearInterval(t);if(window.fin.leer)openDaten()}},300)}
+{let t=setInterval(()=>{if(window.fin.gesperrt)clearInterval(t);if(window.fin.person){clearInterval(t);if(window.fin.leer&&!S.v&&!$('dlg').open)openDaten()}},300)}
 window.claude?.hot?.snapshot?.(()=>({S,d:D_&&{...D_,v:vals()}}));
 let pend=null;
 function restore(){if(!pend||!D[pend.t||'g']||!D.f&&pend.k==='f'||!D.k&&pend.k==='l'||!D.w&&pend.k==='w')return;const p=pend;pend=null;p.k==='m'?openMonth(p.t,p.y,p.m):p.k==='l'?openLoan(p.id):p.k==='w'?openHolz(p.y,p.c):openFix(p.id);for(const[i,v]of Object.entries(p.v)){const x=$(i);if(x)typeof v==='boolean'?x.checked=v:x.value=v}total()}

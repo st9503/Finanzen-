@@ -50,8 +50,14 @@ class SeiteTest(unittest.TestCase):
                     "X-Remote-User-Id": "anna", "X-Remote-User-Name": "anna"}).new_page()
                 fehler = []
                 seite.on("pageerror", lambda e: fehler.append(str(e)))
+                # Leere App: Die Einstellungen öffnen sich von selbst, aber nicht über einem begonnenen Import
                 seite.goto(s.url)
-                seite.click("[data-pimp]")
+                seite.wait_for_selector("#dlg[open]")
+                seite.goto("about:blank")
+                seite.goto(s.url + "#c24")
+                seite.wait_for_selector("#i-pcsv", state="attached")
+                seite.wait_for_timeout(700)
+                self.assertFalse(seite.evaluate("document.getElementById('dlg').open"))
                 seite.set_input_files("#i-pcsv", [{"name": "c24.csv", "mimeType": "text/csv", "buffer": C24.encode()},
                     {"name": "karte.xlsx", "mimeType": "application/octet-stream", "buffer": KARTE}])
                 seite.wait_for_selector("#ib button")

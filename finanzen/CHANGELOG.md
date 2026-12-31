@@ -1,3 +1,8 @@
+## 1.24.0
+
+- Neue Bank: Revolut (CSV, Buchungen in Euro), für „Eigene“ und „Gemeinsame“
+- Aufladungen und Überweisungen an sich selbst schlägt die App als „Nicht zählen“ vor, damit kein Geld doppelt zählt
+
 ## 1.23.0
 
 - Ein Import für alles: Die App erkennt Bank und Konto, danach wählst du „Eigene“ oder „Gemeinsame“

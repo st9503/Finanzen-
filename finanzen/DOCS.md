@@ -38,11 +38,15 @@ In beiden Bereichen führt **Umsätze importieren** zum selben Import:
 |---|---|:---:|:---:|
 | DKB | Umsatzliste als CSV | ja | ja |
 | C24 | Transaktionen als CSV | ja | ja |
+| Revolut | Kontoauszug als CSV, nur Euro | ja | ja |
 | Bank Norwegian | Kreditkarte als Excel | ja | nein |
 
 - **Kein Doppeltzählen:** Schon importierte Buchungen erkennt die App. Du kannst dieselbe Datei beliebig oft einlesen.
 - Sind Buchungen schon im anderen Bereich importiert, weist die App darauf hin.
 - Die DKB nennt die Kontonummer teils nur im Dateinamen. Benennst du die Datei um, fragt die App jedes Mal nach dem Ziel.
+- **Revolut:** Aufladungen per Karte und Überweisungen an dich selbst zählen nicht, sonst wäre dasselbe Geld doppelt
+  erfasst. Dich selbst erkennt die App am Vornamen aus der Konfiguration, prüfe den Vorschlag. Weil die Datei kein Konto
+  nennt, fragt die App jedes Mal nach dem Ziel. Für „Eigene“ sollte zuerst dein Gehaltskonto importiert sein.
 - Buchungen in „Gemeinsame“ sehen alle freigeschalteten Personen.
 
 ## Eigene Ausgaben

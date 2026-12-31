@@ -7,9 +7,9 @@ const KN=Object.fromEntries(K.g),KI=k=>K.g.findIndex(x=>x[0]===k),BR=[
 ['restaurant',/baecker|\bcafe\b|restaurant|ristorante|pizz|mcdonald|burger|lieferando|imbiss|eiscafe|gasthaus|brauhaus|sushi|doener/],
 ['sonstige',/apotheke|parkhaus|parkplatz|\bparke?n?\b|ladesaeule|tankstelle|\b(aral|shell|esso|jet)\b|schreibwaren|bofrost|baumarkt|\b(obi|bauhaus|hornbach|ikea|toom)\b/]];
 // Sicht der gemeinsamen Ausgaben auf eine gelesene Umsatzliste: Ausgaben positiv, Händlername
-const lese=(buf,name)=>{const L=bankLese(buf,name);return{A:L.A.map(b=>({id:b.id,d:b.d,h:b.hg??b.h,pp:b.pp,a:r2(-b.a),z:b.z,karte:b.karte})),vor:L.vor,un:L.un}};
+const lese=(buf,name)=>{const L=bankLese(buf,name);return{A:L.A.map(b=>({id:b.id,d:b.d,h:b.hg??b.h,pp:b.pp,a:r2(-b.a),z:b.z,karte:b.karte,...(b.intern||b.selbst?{eigen:true}:{})})),vor:L.vor,un:L.un}};
 const schluessel=b=>norm(b.h).replace(/\b(gmbh|co|kg|ag|eg|se|ohg|mbh|sarl|sagt danke)\b/g,'').replace(/\s+/g,' ').trim().slice(0,40),allg=b=>/^(paypal|unbekannt)$/i.test(b.h)||/\b(volksbank|sparkasse|bank|atm|geldautomat)\b/.test(norm(b.h));
-function vorschlag(b){const s=norm(b.h),x=norm(b.h+' '+b.z),r=D.r?.r?.[schluessel(b)],kat=()=>r&&KN[r]?r:BR.find(q=>q[1].test(s))?.[0];
+function vorschlag(b){if(b.eigen)return b.a<0?{k:'h',g:'ein'}:{k:'x',u:true};const s=norm(b.h),x=norm(b.h+' '+b.z),r=D.r?.r?.[schluessel(b)],kat=()=>r&&KN[r]?r:BR.find(q=>q[1].test(s))?.[0];
  if(b.a<0){const k=kat();return k?{k}:{k:'h',g:'ein'}}
  if(r==='h')return{k:'h',g:'fix'};if(r&&KN[r])return{k:r};let verm=null;const gel=D.r?.f?.[schluessel(b)];
  for(const[pid,p0]of roh()){const bt=umTag(p0,b.d);if(!bt.length)continue;const p={...p0,betrag:bt.find(x=>Math.abs(x-b.a)<.006)??bt.at(-1)};const w=norm(p.name||''),nm=w.length>2&&new RegExp(`\\b${w}\\b`).test(x),gl=Math.abs(n(p.betrag)-b.a)<.006;if(nm&&(!b.karte||w.includes(' ')||gl)||(gl||gel===pid)&&!b.karte){const x={k:'h',g:'fix',f:p.name,fid:pid,pid:gl||p.holz||p.kredite?null:pid};if(nm||gel===pid)return x;verm??={...x,u:true}}}
@@ -38,7 +38,7 @@ function importseite(){$('years').innerHTML='';$('yrow').hidden=true;$('add').hi
  ${r.length||!S0.length?`<section class="card"><h2>${S0.length?'Neu zugeordnet':'Zugeordnet'} (${r.length})</h2>${r.map(b=>bz(b,b.a<0?'Rückerstattung':'')).join('')||'<p class="mut">Keine Buchungen.</p>'}</section>`:''}
  ${S0.length?`<details class="card" id="schon"${IMP.auf.schon?' open':''}><summary>Bereits importiert (${S0.length})</summary><p class="mut">Mit deinen gespeicherten Kategorien. Du musst nichts prüfen, kannst sie hier aber ändern.</p>${S0.map(b=>bz(b,b.a<0?'Rückerstattung':'')).join('')}</details>`:''}
  ${H.length?`<details class="card" id="aus"${IMP.auf.aus?' open':''}><summary>Ausgeblendet (${H.length})</summary><p class="mut">Fixkosten und Zahlungseingänge. Zum Zurückholen eine Kategorie wählen.</p>${H.map(b=>bz(b,b.f?esc(b.f):b.a<0?'Eingang':'')).join('')}</details>`:''}
- <p class="mut" style="padding:0 4px 8px">${IMP.vor?`${IMP.vor} vorgemerkte Umsätze ausgelassen. `:''}${IMP.un?`${IMP.un} Zeilen nicht lesbar. `:''}</p>`}
+ <p class="mut" style="padding:0 4px 8px">${IMP.vor?`${IMP.vor} vorgemerkte Umsätze ausgelassen. `:''}${IMP.un?`${IMP.un} Zeilen nicht lesbar oder nicht in Euro. `:''}</p>`}
 async function uebernehmen(){if(!IMP||busy)return;const{X,fremd,basis,s}=rechne(),[y,m]=IMP.m.split('-').map(Number),a=D.g?.[y]?.m?.[pad(m)]||{},dok=D.b?.[IMP.m],reg={};
  for(const b of IMP.A)if(b.d.startsWith(IMP.m)&&(b.c||b.u)&&b.k!=='x'&&!allg(b)&&!(b.a<0&&b.k==='h')&&!(b.fid&&b.k==='h'))reg[schluessel(b)]=b.k;
  const ver={};for(const b of X)if(b.fid&&b.k==='h'&&!b.karte&&!b.pp&&!b.pid)ver[schluessel(b)]=b.fid;

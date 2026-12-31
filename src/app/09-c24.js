@@ -9,7 +9,7 @@ const pReg=()=>D.p?.regeln?.r||{};
 // Sicht der eigenen Ausgaben auf eine gelesene Umsatzliste. Das Gehalt kennt die Bank oder hast du beim Import angetippt
 const pAbs=b=>b.s||'n'+hash(norm(b.h)),pLohn=(A,l)=>l?A.map(b=>b.lohn||b.a<l.m||pAbs(b)!==l.s?b:{...b,lohn:true}):A;
 function pLese(buf,name){const L=bankLese(buf,name);if(L.bank.nur==='g')throw new Error('Diese Umsatzliste lässt sich nur in „Gemeinsame“ importieren.');
- return{A:pLohn(L.A.map(({id,d,h,a,z,s,e4,ub,ls,kc,lohn,anl})=>({id,d,h,a,z,s,e4,ub,ls,kc,lohn,anl})),zLohn(L.konto)),un:L.un}}
+ return{A:pLohn(L.A.map(({id,d,h,a,z,s,e4,ub,ls,kc,lohn,anl,intern,selbst})=>({id,d,h,a,z,s,e4,ub,ls,kc,lohn,anl,...(intern||selbst?{eigen:true}:{})})),zLohn(L.konto)),un:L.un}}
 // Zeiträume: jeder Gehaltseingang beginnt einen neuen. Name ist der Monat, in dem die Mitte liegt
 function pZeit(A){const st=Object.entries(D.p||{}).filter(([k,p])=>/^\d/.test(k)&&p?.von),F=[...new Set([...A.filter(b=>b.lohn).map(b=>b.d),...st.flatMap(([,p])=>p.bis?[p.von,pPlus(p.bis,1)]:[p.von])])].sort(),G=[];for(const d of F)if(!G.length||pT(G.at(-1),d)>20)G.push(d);
  return G.map((von,i)=>{const n=G[i+1],lang=n&&pT(von,n)<=45?pT(von,n):30;return{von,bis:n&&pT(von,n)<=45?pPlus(n,-1):null,key:st.find(([,p])=>p.von===von)?.[0]||pPlus(von,Math.floor(lang/2)).slice(0,7),offen:!n}})}
@@ -24,9 +24,11 @@ const pNeuK=(z,A)=>!!pDoc(z.key)?.von&&!A.some(b=>pIn(b)===z.key&&b.alt);
 function pLade(buf,name){const L=pLese(buf,name),alt=pAlt(),R=pReg(),Z=pZeit(L.A);if(!L.A.some(b=>b.lohn)&&!Z.some(z=>L.A.some(b=>b.d>=z.von&&pT(z.von,b.d)<=45)))throw new Error('In der Datei ist kein Gehaltseingang. Bitte ab dem Tag des Gehalts exportieren.');
  const AG=new Set(L.A.filter(b=>b.lohn&&b.s).map(b=>b.s)),AN=new Set(L.A.filter(b=>b.anl&&b.s).map(b=>b.s)),E={};let vor=0;
  L.A=L.A.filter(b=>{const z=Z.filter(z=>z.von<=b.d).at(-1);if(!z||pT(z.von,b.d)>45){vor++;return false}b.p=z.key;return true});
- for(const b of L.A){const r=R[b.s]?.k;let k,neu=false;
+ // Ohne IBAN hilft der Name eines schon gemerkten Empfängers
+ const RN={};for(const q of Object.values(R))if(q?.n)RN[norm(q.n)]=q.k;
+ for(const b of L.A){const r=R[b.s]?.k||(b.s[0]==='r'?RN[norm(b.h)]:undefined);let k,neu=false;
   if(b.lohn)k='ein';else if(AG.has(b.s)){k=/reise|spesen|auslage|erstatt/i.test(b.z)?'aus':'ein';b.u=true}
-  else if(r)k=r;else if(b.anl||AN.has(b.s)){k='inv';neu=!!b.s}
+  else if(r)k=r;else if(b.eigen){k='x';neu=!!b.s}else if(b.anl||AN.has(b.s)){k='inv';neu=!!b.s}
   else if(b.ub&&b.s){k=/^\S+ \S+( \S+)? (und|u\.|&) \S+ \S+/i.test(b.h)?'gem':b.a<0?'aus':'ein';neu=true}else k='aus';
   if(b.s&&!b.lohn&&!AG.has(b.s)){const e=E[b.s]??={s:b.s,h:b.h,e4:b.e4,k,neu:false};if(e.k==='ein'&&k!=='ein')e.k=k;e.neu||=neu}
   b.k0=k}
@@ -38,7 +40,7 @@ const pZeile=({id,d,h,a,k,c,t,p,z1})=>({id,d,h,a,k,...(k==='aus'&&c?{c}:{}),...(
 function pRechne(P){const ids=new Set(PI.A.map(b=>b.id)),X=PI.A.filter(b=>pIn(b)===P),fremd=(pDoc(P)?.b||[]).filter(b=>!ids.has(b.id)),[y,m]=P.split('-').map(Number);return{X,fremd,s:pSum([...X,...fremd]),y,m,a:mon('e',y,m),weg:PI.A.filter(b=>b.p===P&&pIn(b)!==P)}}
 const PO={gem:'Gemeinsam',inv:'Investieren'},pOpt=k=>PK.map(([q,l])=>`<option value="${q}"${q===k?' selected':''}>${PO[q]||l}</option>`).join('');
 const pBu=(b,P=b.p)=>{const wo=pIn(b),N=[pKey(b.p,-1),b.p,pKey(b.p,1)].filter(k=>k!==wo);return`<div class="bu${b.k==='x'||wo!==P?' aus':''}">${kTile(b)}<div><b>${esc(b.h)}</b><small>${tag(b.d)}${b.z?', '+esc(b.z.slice(0,40)):''}${wo!==P?`<br>zählt im ${pMon(wo)}`:b.p!==P?`<br>aus ${pMon(b.p)} verschoben`:''}</small></div><div class="br"><b>${b.a<0?'−':'+'}${eur(Math.abs(b.a))}</b><select data-pk="${esc(b.id)}" aria-label="Zuordnung für ${esc(b.h)}">${kOpt(b)}<optgroup label="Verschieben">${N.map(k=>`<option value="@${k}">Im ${pMon(k)} zählen</option>`).join('')}</optgroup></select></div></div>`};
-function pEmpf(e){const L=PI.A.filter(b=>b.s===e.s),s=r2(L.reduce((t,b)=>t+b.a,0));return`<div class="bu">${pTile(e.k)}<div><b>${esc(e.h)}</b><small>IBAN …${esc(e.e4)}<br>${L.length} ${L.length>1?'Buchungen':'Buchung'}<br>${s<0?'−':'+'}${eur(Math.abs(s))}</small></div><div class="br"><select data-pg="${esc(e.s)}" aria-label="Zuordnung für ${esc(e.h)}">${pOpt(e.k)}</select></div></div>`}
+function pEmpf(e){const L=PI.A.filter(b=>b.s===e.s),s=r2(L.reduce((t,b)=>t+b.a,0));return`<div class="bu">${pTile(e.k)}<div><b>${esc(e.h)}</b><small>${e.e4?`IBAN …${esc(e.e4)}<br>`:''}${L.length} ${L.length>1?'Buchungen':'Buchung'}<br>${s<0?'−':'+'}${eur(Math.abs(s))}</small></div><div class="br"><select data-pg="${esc(e.s)}" aria-label="Zuordnung für ${esc(e.h)}">${pOpt(e.k)}</select></div></div>`}
 function privatseite(){$('years').innerHTML='';$('yrow').hidden=true;$('add').hidden=true;
  const E=Object.values(PI.E).sort((a,b)=>PK.findIndex(k=>k[0]===a.k)-PK.findIndex(k=>k[0]===b.k)||a.h.localeCompare(b.h)),N=E.filter(e=>e.neu),A=E.filter(e=>!e.neu),U=PI.A.filter(b=>b.o),UT=pFlach(PI.A.filter(b=>b.t)).filter(x=>x.o),L=PI.Z.filter(z=>PI.w.has(z.key)),off=U.filter(b=>!b.g&&!b.mv&&(PI.w.has(b.p)||PI.w.has(pIn(b)))).length+UT.filter(x=>x.ku&&!x.g&&PI.w.has(pIn(x.par))).length,q=PI.A.map(b=>b.d).sort();
  if(PI.nurK){const O=kkOffen(PI.kkR,true);$('head').innerHTML=`<p>Kreditkarte, noch offen</p><p class="big">${eur(O.reduce((t,g)=>t+g.s,0))}</p><p>Zählt erst mit der Abbuchung zu deinen Ausgaben.</p>`;leiste('Offene Zahlungen merken');$('out').innerHTML=zQuelle()+kkKarte();return}
@@ -53,7 +55,7 @@ function privatseite(){$('years').innerHTML='';$('yrow').hidden=true;$('add').hi
  ${PI.Z.map(pm).join('')}
  ${N.length?`<section class="card"><h2>Neue Empfänger (${N.length})</h2><p class="mut">Passt der Vorschlag, musst du nichts tun. Beim Übernehmen merkt sich die App die Zuordnung. Bei Anlageplattformen („Investieren“) werden Ein- und Auszahlungen verrechnet.</p>${N.map(pEmpf).join('')}</section>`:''}
  ${A.length?`<details class="card" data-pd="emp"${PI.auf.emp?' open':''}><summary>Bekannte Empfänger (${A.length})</summary>${A.map(pEmpf).join('')}</details>`:''}
- <p class="mut" style="padding:0 4px 8px">${PI.vor?`${PI.vor} ${PI.vor>1?'Buchungen':'Buchung'} vor dem ersten Gehalt ausgelassen. `:''}${PI.un?`${PI.un} Zeilen nicht lesbar. `:''}</p>`}
+ <p class="mut" style="padding:0 4px 8px">${PI.vor?`${PI.vor} ${PI.vor>1?'Buchungen':'Buchung'} vor dem ersten Gehalt ausgelassen. `:''}${PI.un?`${PI.un} Zeilen nicht lesbar oder nicht in Euro. `:''}</p>`}
 async function pUeber(){if(!PI||busy||!PI.w.size&&!PI.nurK)return;const alt=pAlt(),W=PI.Z.filter(z=>PI.w.has(z.key)),werte={},docs={};
  for(const z of W){const{X,fremd,s}=pRechne(z.key);werte[z.key]=s;docs[z.key]={von:z.von,bis:z.bis,b:[...X.map(pZeile),...fremd]}}
  // Verschobene Buchungen auch in Zeiträumen nachführen, die nicht ausgewählt sind

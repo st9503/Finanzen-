@@ -16,7 +16,7 @@ und wird es mehr als im Vorjahr? Alle Daten bleiben lokal auf deinem Home Assist
 - **Eigene Ausgaben**, nur für dich sichtbar: von Gehalt zu Gehalt, mit Kategorien und Aufteilung der Kreditkarte
   von Bank Norwegian
 - **Gemeinsame Kosten:** variable Ausgaben mit Kategorievorschlag, Fixkosten mit taggenauem Verlauf, Abrechnungen
-- **Ein Import für alles:** Die App erkennt DKB und C24 (CSV) sowie die Kreditkarte von Bank Norwegian (Excel) und fragt,
+- **Ein Import für alles:** Die App erkennt DKB, C24 und Revolut (CSV) sowie die Kreditkarte von Bank Norwegian (Excel) und fragt,
   wohin die Buchungen gehören
 - **Einmaliges:** Urlaube und größere Ausgaben, getrennt von den monatlichen Kosten
 - **Vergleiche:** Monate, Jahresverlauf gegen das Vorjahr, einzelne Kategorien über die Zeit

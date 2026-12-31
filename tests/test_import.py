@@ -160,5 +160,40 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(t.evaluate("document.documentElement.scrollWidth"), 390)
 
 
+    def test_revolut(self):
+        t = self.t
+        de = "Art,Produkt,Datum des Beginns,Datum des Abschlusses,Beschreibung,Betrag,Gebühr,Währung,Status,Kontostand\n"
+        en = "Type,Product,Started Date,Completed Date,Description,Amount,Fee,Currency,State,Balance\n"
+        zeilen = [("Einzahlung", "Topup", "2031-03-01 9:00:00", "Einzahlung von *1234", "Top-Up by *1234", "100", "0", "EUR", "ABGESCHLOSSEN", "COMPLETED"),
+                  ("Kartenbezahlung", "Card Payment", "2031-03-02 10:00:00", "Rewe", "Rewe", "-12.5", "0", "EUR", "ABGESCHLOSSEN", "COMPLETED"),
+                  ("Kartenbezahlung", "Card Payment", "2031-03-02 11:00:00", "Pizzeria Beispiel", "Pizzeria Beispiel", "-20", "0.5", "EUR", "ABGESCHLOSSEN", "COMPLETED"),
+                  ("Transfer", "Transfer", "2031-03-03 10:00:00", "To Anna Beispiel", "To Anna Beispiel", "-30", "0", "EUR", "ABGESCHLOSSEN", "COMPLETED"),
+                  ("Kartenbezahlung", "Card Payment", "2031-03-04 10:00:00", "Kiosk", "Kiosk", "-3", "0", "GBP", "ABGESCHLOSSEN", "COMPLETED"),
+                  ("Kartenbezahlung", "Card Payment", "2031-03-05 10:00:00", "Offen", "Offen", "-4", "0", "EUR", "AUSSTEHEND", "PENDING"),
+                  ("Kartenbezahlung", "Card Payment", "2031-03-05 11:00:00", "Storniert", "Storniert", "-5", "0", "EUR", "ZURÜCKGESETZT", "REVERTED")]
+        bau = lambda e: {"name": "a.csv", "mimeType": "text/csv", "buffer": ((en if e else de) + "".join(
+            f"{z[1 if e else 0]},{'Current' if e else 'Giro'},{z[2]},{z[2]},{z[4 if e else 3]},{z[5]},{z[6]},{z[7]},{z[9 if e else 8]},0\n" for z in zeilen)).encode()}
+        # Gemeinsame: nur die beiden Einkäufe zählen, die Überweisung an sich selbst wird zur Prüfung vorgelegt
+        importiere(t, "g", [bau(False)])
+        self.assertIn("Anna Beispiel", t.inner_text("#out"))
+        self.uebernehmen()
+        d = self.docs()
+        self.assertEqual({k: v for k, v in d["gemeinsam/2031"]["m"]["03"].items() if v}, {"supermarkt": 12.5, "restaurant": 20.5})
+        # Englischer Export derselben Buchungen: nichts Neues
+        importiere(t, "g", [bau(True)])
+        self.assertIn("Keine neuen Buchungen", t.inner_text("#head"))
+        t.click("#bk")
+        # Eigene: ergänzt den Monat des Gehaltskontos
+        importiere(t, "e", [C24_DATEI])
+        self.uebernehmen()
+        vorher = self.docs()["eigene/2031"]["m"]["03"]
+        importiere(t, "e", [bau(False)])
+        self.assertIn("Aufladung per Karte", t.inner_text("#out"))
+        self.uebernehmen()
+        nachher = self.docs()["eigene/2031"]["m"]["03"]
+        self.assertEqual((nachher["ein"], nachher["inv"], round(nachher["aus"] - vorher["aus"], 2)), (vorher["ein"], vorher["inv"], 33))
+        self.assertEqual({b["h"]: b["k"] for b in self.docs()["privat/2031-03"]["b"] if b["h"] in ("Anna Beispiel", "Aufladung per Karte")}, {"Anna Beispiel": "x", "Aufladung per Karte": "x"})
+
+
 if __name__ == "__main__":
     unittest.main()

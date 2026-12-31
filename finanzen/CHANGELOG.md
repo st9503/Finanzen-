@@ -1,3 +1,8 @@
+## 1.20.0
+
+- Größere Ausgaben haben passende Symbole: Die App schlägt eines nach dem Namen vor, beim Bearbeiten lässt es sich ändern
+- Neue Einstellung: Größere Ausgaben in die Gesamtkosten des Jahres einrechnen oder separat zeigen. Das Banner bleibt davon unberührt
+
 ## 1.19.1
 
 - Leere App: Die Einstellungen öffnen sich beim ersten Start nicht mehr über einem schon begonnenen Import

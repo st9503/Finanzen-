@@ -1,0 +1,116 @@
+## 1.17.0
+
+- Updates kommen jetzt über das Repository und erscheinen direkt in Home Assistant
+- Neutrale Voreinstellung für die Personen
+
+## 1.16.2
+
+- Detailansichten lassen sich in Home Assistant wieder ganz durchscrollen und schließen
+- Zusätzlich ein Schließen-Knopf oben rechts, der immer sichtbar bleibt
+
+## 1.16.1
+
+- Detailansichten in „Gemeinsame“ und „Eigene“ sehen jetzt gleich aus
+- Der Hintergrund scrollt nicht mehr mit, solange eine Detailansicht offen ist
+
+## 1.16.0
+
+- Kreditkarte: Zahlungen ohne Abbuchung merkt sich die App und teilt sie später auf
+- Offener Betrag und Tag der Abbuchung stehen unter „Eigene“
+
+## 1.15.0
+
+- Kreditkarte: Excel-Export von Bank Norwegian teilt die Abbuchung auf die Kategorien auf, wenn die Summe genau passt
+- C24- und Kreditkarten-Dateien lassen sich zusammen auswählen
+
+## 1.14.0
+
+- Eigene Ausgaben mit acht Kategorien, Vorschlag beim C24-Import, Änderungen merkt sich die App
+- Einnahmen, Ausgaben und Investitionen im Monat antippen zeigt die Aufteilung
+- Schon importierte Monate: C24-Datei einmal neu einlesen, dann haben auch sie Kategorien
+
+## 1.13.0
+
+- C24-Import: alle Monate auf einer Seite, auswählen und gemeinsam übernehmen
+- Klarer Knopf „übernehmen“ unten statt des Plus, auch beim Kontoauszug
+
+## 1.12.1
+
+- Eigene Ausgaben: C24-Export importieren, Zeiträume von Gehalt zu Gehalt
+- Anlageplattformen werden als Investieren / Sparen verrechnet, Zuordnungen merkt sich die App (Einstellungen)
+- Einzelne Buchungen lassen sich in einem anderen Monat zählen
+
+## 1.11.0
+
+- Die Urlaubsanzeige im Banner wird jetzt in den Einstellungen festgelegt
+- Die Ansicht Koralle entfällt, die App folgt immer dem Theme von Home Assistant
+
+## 1.10.0
+
+- Das gewählte Jahr gilt jetzt für Variabel, Fixkosten und Urlaub
+- Fixkosten früherer und kommender Jahre mit Änderungen und Abrechnungen ansehen
+
+## 1.9.1
+
+- Stabiler: Sperre und Transaktion werden auch im Fehlerfall sauber beendet, keine unnötigen Schreibvorgänge beim Aktualisieren
+- Kontoauszug: gelernte Händler haben Vorrang, reine Betragsgleichheit wird nachgefragt statt still ausgeblendet, Rückgängig nimmt auch gelernte Zuordnungen zurück
+- Geplante Fixkosten lassen sich bearbeiten und löschen
+- Import eines fremden Exports lässt die eigenen Ausgaben unberührt
+- Eingaben bleiben beim Wechsel des Monats im Formular erhalten
+
+## 1.9.0
+
+- Abrechnungen bei Fixkosten: Nachzahlungen und Erstattungen werden auf den Verbrauchszeitraum verteilt
+- Kontoauszug erkennt Zahlungen bekannter Versorger, die nicht zum Abschlag passen
+
+## 1.8.1
+
+- „Gültig ab“ und „Galt bis“ taggenau, Wechsel mitten im Monat werden nach Tagen aufgeteilt
+
+## 1.8.0
+
+- Fixkosten und Kreditraten mit „gültig ab“, Verlauf und früheren Beträgen
+- Posten beenden statt löschen
+- Abweichende Abbuchung direkt aus dem Kontoauszug übernehmen
+- Jahresaufstellung rechnet mit den damals gültigen Fixkosten
+
+## 1.7.0
+
+- Gesamtkosten des gewählten Jahres nach Fixkosten, Variabel und Urlaub
+- Urlaub im Banner als grauer Block, wenn er nicht eingerechnet wird
+- Summe beim Schnitt pro Kategorie
+
+## 1.6.1
+
+- Urlaub: nur noch Gesamtkosten je Reise, Banner zeigt immer das laufende Jahr
+
+## 1.6.0
+
+- Urlaube je Kalenderjahr erfassen, mit Jahresvergleich und Anzeige im Banner (aus, separat oder eingerechnet)
+
+## 1.5.0
+
+- Erneuter Import: bereits importierte Buchungen stehen eingeklappt in einem eigenen Bereich
+- Selbst ausgeblendete Buchungen bleiben beim nächsten Import ausgeblendet
+
+## 1.4.0
+
+- Kategorie antippen zeigt die Ausgaben je Händler
+
+## 1.3.0
+
+- Kontoauszug als CSV importieren: Kategorievorschläge, Fixkosten und Eingänge ausgeblendet, Rückerstattungen werden abgezogen
+- Buchungen eines Monats ansehen
+
+## 1.2.0
+
+- Eigene Anordnung für Laptop und Tablet: zwei Spalten, größeres Diagramm, Fenster in der Mitte
+
+## 1.1.0
+
+- Aussehen richtet sich nach dem Theme von Home Assistant, Koralle bleibt in den Einstellungen wählbar
+- Energie ausgeblendet, gespeicherte Werte bleiben erhalten und sind im Export enthalten
+
+## 1.0.0
+
+- Erste Version

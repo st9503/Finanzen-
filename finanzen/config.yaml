@@ -1,0 +1,24 @@
+name: Finanzen
+version: "1.17.0"
+slug: finanzen
+url: https://github.com/st9503/Finanzen-
+description: Haushaltsbuch mit eigenen und gemeinsamen Ausgaben, Fixkosten und Krediten. Alle Daten bleiben lokal.
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:wallet
+panel_title: Finanzen
+panel_admin: false
+backup: cold
+options:
+  personen:
+    - name: Vorname
+      benutzer: "anmeldename"
+schema:
+  personen:
+    - name: str
+      benutzer: str

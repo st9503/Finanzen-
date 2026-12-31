@@ -1,0 +1,14 @@
+configuration:
+  personen:
+    name: Personen mit Zugriff
+    description: >-
+      Nur diese Personen können die App öffnen. „name“ ist die Person, „benutzer“ sind ihre
+      Home-Assistant-Anmeldenamen, mit Komma getrennt. Jede Person hat ihre eigenen „Eigenen Ausgaben“,
+      alles andere ist gemeinsam. Den Namen später nicht ändern, daran hängen die eigenen Ausgaben.
+    fields:
+      name:
+        name: Name
+        description: Name der Person
+      benutzer:
+        name: Anmeldenamen
+        description: Anmeldenamen in Home Assistant, mit Komma getrennt

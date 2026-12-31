@@ -1,0 +1,77 @@
+"""Import im Browser mit erfundenen Buchungen: C24-Export und Kreditkarte."""
+import io, unittest, zipfile
+from hilfe import Server
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
+
+KOPF = "Transaktionstyp,Buchungsdatum,Karteneinsatz,Betrag,Zahlungsempfänger,IBAN,BIC,Verwendungszweck,Beschreibung,Kontonummer,Kontoname,Kategorie,Unterkategorie,Bargeldabhebung"
+
+
+def zeile(typ, tag, betrag, name, iban="", zweck="", kat="Weitere Ausgaben", unter=""):
+    return f'{typ},{tag},,"{betrag} €",{name},{iban},,{zweck},,1,Konto,{kat},{unter}'
+
+
+C24 = "\n".join([KOPF,
+    zeile("SEPA-Überweisung", "24.03.2031", "3000,00", "Beispiel GmbH", "TESTIBAN00010001", "Lohn/Gehalt", "Einkommen", "Lohn/ Gehalt"),
+    zeile("SEPA-Lastschrift", "28.02.2031", "-100,00", "Bank Norwegian", "TESTIBAN00020002"),
+    zeile("Kartenzahlung", "10.03.2031", "-50,00", "Rewe", kat="Lebensmittel"),
+    zeile("Echtzeit-Überweisung", "05.03.2031", "-400,00", "Mintos", "TESTIBAN00030003"),
+    zeile("Echtzeit-Überweisung", "04.03.2031", "150,00", "Mintos", "TESTIBAN00030003"),
+    zeile("SEPA-Überweisung", "24.02.2031", "3000,00", "Beispiel GmbH", "TESTIBAN00010001", "Lohn/Gehalt", "Einkommen", "Lohn/ Gehalt")])
+
+
+def xlsx(zeilen):
+    def zelle(v):
+        return f"<c><v>{v}</v></c>" if isinstance(v, (int, float)) else f'<c t="inlineStr"><is><t>{v}</t></is></c>'
+    blatt = "<worksheet><sheetData>" + "".join("<row>" + "".join(map(zelle, z)) + "</row>" for z in zeilen) + "</sheetData></worksheet>"
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as f:
+        f.writestr("xl/worksheets/sheet1.xml", blatt)
+    return b.getvalue()
+
+
+KARTE = xlsx([["TransactionDate", "Text", "Type", "Amount", "Merchant Category", "BookDate", "ValueDate"],
+    ["2031-02-03", "Testkino", "Kauf", -40, "MOTION PICTURE THEATRES", "2031-02-04", "2031-02-28"],
+    ["2031-02-05", "Testmarkt", "Kauf", -60, "GROCERY STORES", "2031-02-06", "2031-02-28"],
+    ["2031-02-20", "Testkino", "Kauf", -12.5, "MOTION PICTURE THEATRES", "2031-02-21", "2031-03-31"]])
+
+
+@unittest.skipIf(sync_playwright is None, "playwright ist nicht installiert")
+class SeiteTest(unittest.TestCase):
+    def test_import(self):
+        s = Server(18202)
+        try:
+            with sync_playwright() as p:
+                b = p.chromium.launch()
+                seite = b.new_context(viewport={"width": 390, "height": 844}, extra_http_headers={
+                    "X-Remote-User-Id": "anna", "X-Remote-User-Name": "anna"}).new_page()
+                fehler = []
+                seite.on("pageerror", lambda e: fehler.append(str(e)))
+                seite.goto(s.url)
+                seite.click("[data-pimp]")
+                seite.set_input_files("#i-pcsv", [{"name": "c24.csv", "mimeType": "text/csv", "buffer": C24.encode()},
+                    {"name": "karte.xlsx", "mimeType": "application/octet-stream", "buffer": KARTE}])
+                seite.wait_for_selector("#ib button")
+                seite.click("#ib button")
+                seite.wait_for_selector("[data-eig=aus]")
+                docs = s.ruf("api/daten")["docs"]
+                self.assertEqual(docs["eigene/2031"]["m"]["03"], {"ein": 3000, "aus": 150, "inv": 250})
+                karte = next(x for x in docs["privat/2031-03"]["b"] if x.get("t"))
+                self.assertEqual({t["h"]: t["c"] for t in karte["t"]}, {"Testkino": "frei", "Testmarkt": "alltag"})
+                self.assertEqual([o["a"] for o in docs["privat/karte"]["o"]], [-12.5])
+                self.assertNotIn("TESTIBAN", str(docs))
+                seite.click("[data-eig=aus]")
+                seite.click("#dx")
+                self.assertFalse(seite.evaluate("document.getElementById('dlg').open"))
+                self.assertEqual(seite.evaluate("document.documentElement.scrollWidth"), 390)
+                self.assertEqual(fehler, [])
+                b.close()
+        finally:
+            s.stopp()
+
+
+if __name__ == "__main__":
+    unittest.main()

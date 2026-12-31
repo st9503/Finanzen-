@@ -1,3 +1,10 @@
+## 1.25.0
+
+- Neuer Bereich „Eigene → Anlagen“: vermietete Immobilie mit Miete, Kosten, Überschuss und Rücklage aus den Umsätzen des Mietkontos
+- Im Import lässt sich eine Immobilie als Ziel wählen. Unbekannte Empfänger ordnest du einmal zu, die App merkt sie sich
+- Zahlungen von anderen Konten lassen sich von Hand ergänzen
+- Hinweis: Exporte mit einer Immobilie lassen sich nur mit Version 1.25.0 oder neuer wieder einlesen
+
 ## 1.24.0
 
 - Neue Bank: Revolut (CSV, Buchungen in Euro), für „Eigene“ und „Gemeinsame“

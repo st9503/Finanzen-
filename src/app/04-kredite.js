@@ -22,9 +22,9 @@ function saveLoan(er){const o={name:$('i-name').value.trim(),notiz:$('i-notiz').
  for(const[k,l,u]of LF){const v=$('i-'+k).value;if(u==='d')o[k]=v||null;else{const q=parse(v);if(Number.isNaN(q))return er(`„${l}“ ist keine gültige Zahl.`);o[k]=q}}
  if(o.rate===null)return er('Bitte die Rate eingeben.');if(REST&&o.rest!==null&&!o.stand)return er('Bitte angeben, von wann die Restschuld ist.');
  o.pos=old?.pos??Date.now();gabNeu();if((!old||D_.anders)&&D_.gab==='ab'&&!istT(tagV('i-g')))return er('Bitte ein Datum wählen.');if(!old||D_.anders){const w={b:o.rate,t:null};delete o.rate;return setzeV('l',id,o,gabV(old,'rate',w),`${o.name} gespeichert, Fixkosten angepasst`)}delete o.rate;save('fix/kredite',{k:{[id]:o}},{k:{[id]:old?{...old}:null}},{},`${o.name} gespeichert`)}
-const HV={k:'kredite',w:'kaminholz',i:'kontoauszug',p:'c24',z:'import'},hashView=()=>Object.keys(HV).find(k=>location.hash==='#'+HV[k])||'';
+const HV={k:'kredite',w:'kaminholz',i:'kontoauszug',p:'c24',z:'import',a:'anlage'},hashView=()=>Object.keys(HV).find(k=>location.hash==='#'+HV[k])||'';
 const view=v=>{S.v=v;render();scrollTo(0,0)};
-addEventListener('hashchange',()=>{const v=hashView();if(v!==(S.v||'')){if(v&&v!=='z'){S.t=v==='p'?'e':'g';if(!'ip'.includes(v))S.sub='f'}view(v)}});
+addEventListener('hashchange',()=>{const v=hashView();if(v!==(S.v||'')){if(v&&v!=='z'){S.t='pa'.includes(v)?'e':'g';if(!'ipa'.includes(v))S.sub='f'}view(v)}});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-en]')){S.en=b.dataset.en;S.m=0;render()}
  else if(b=q('[data-open]')){view(b.dataset.open);try{location.hash=HV[b.dataset.open]}catch{}}

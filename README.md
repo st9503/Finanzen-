@@ -8,6 +8,8 @@ und wird es mehr als im Vorjahr? Alle Daten bleiben lokal auf deinem Home Assist
 | <img src="bilder/eigene.png" width="250" alt="Eigene Ausgaben mit Überschuss und Balken je Monat"> | <img src="bilder/gemeinsame.png" width="250" alt="Gemeinsame Kosten im Monat mit Fixkosten und variablen Kosten"> | <img src="bilder/jahresverlauf.png" width="250" alt="Jahresverlauf im Vergleich zum Vorjahr"> |
 | **Fixkosten** | **Einmalig** | **Kontoauszug** |
 | <img src="bilder/fixkosten.png" width="250" alt="Liste der Fixkosten"> | <img src="bilder/einmalig.png" width="250" alt="Urlaube und größere Ausgaben"> | <img src="bilder/import.png" width="250" alt="Kontoauszug prüfen und Kategorien zuordnen"> |
+| **Immobilie** | | |
+| <img src="bilder/anlagen.png" width="250" alt="Überschuss einer vermieteten Wohnung"> | | |
 
 *Alle Bilder zeigen erfundene Daten.*
 
@@ -18,6 +20,7 @@ und wird es mehr als im Vorjahr? Alle Daten bleiben lokal auf deinem Home Assist
 - **Gemeinsame Kosten:** variable Ausgaben mit Kategorievorschlag, Fixkosten mit taggenauem Verlauf, Abrechnungen
 - **Ein Import für alles:** Die App erkennt DKB, C24 und Revolut (CSV) sowie die Kreditkarte von Bank Norwegian (Excel) und fragt,
   wohin die Buchungen gehören
+- **Vermietete Immobilie:** Miete, Kosten, Überschuss und Rücklage aus den Umsätzen des Mietkontos
 - **Einmaliges:** Urlaube und größere Ausgaben, getrennt von den monatlichen Kosten
 - **Vergleiche:** Monate, Jahresverlauf gegen das Vorjahr, einzelne Kategorien über die Zeit
 - **Sicherung** als Datei, auf Wunsch mit Passwort verschlüsselt

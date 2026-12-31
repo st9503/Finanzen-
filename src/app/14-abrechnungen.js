@@ -24,7 +24,7 @@ const vals=()=>Object.fromEntries([...$('f').querySelectorAll('input,select')].m
 window.claude?.hot?.snapshot?.(()=>({S,d:D_&&{...D_,v:vals()}}));
 let pend=null;
 function restore(){if(!pend||!D[pend.t||'g']||!D.f&&pend.k==='f'||!D.k&&pend.k==='l'||!D.w&&pend.k==='w')return;const p=pend;pend=null;p.k==='m'?openMonth(p.t,p.y,p.m):p.k==='l'?openLoan(p.id):p.k==='w'?openHolz(p.y,p.c):openFix(p.id);for(const[i,v]of Object.entries(p.v)){const x=$(i);if(x)typeof v==='boolean'?x.checked=v:x.value=v}total()}
-function start(h){if(h?.S)S={...S,...h.S};else if(hashView())S={...S,t:hashView()==='z'?S.t:hashView()==='p'?'e':'g',sub:'ipz'.includes(hashView())?'v':'f',v:hashView()};pend=h?.d||null;render();boot()}
+function start(h){if(h?.S)S={...S,...h.S};else if(hashView())S={...S,t:hashView()==='z'?S.t:'pa'.includes(hashView())?'e':'g',sub:'ipza'.includes(hashView())?'v':'f',v:hashView()};pend=h?.d||null;render();boot()}
 async function boot(){const tm=setTimeout(()=>{dead=window.fin.fehler||'Die Daten sind gerade nicht erreichbar. Es wird weiter versucht.';if(!D[S.t])render()},10000);
  db=await window.claude?.use?.('db').catch(()=>null)??null;
  if(!db){clearTimeout(tm);dead=window.fin.fehler||'Kein Zugriff auf die Daten.';return render()}
@@ -33,6 +33,7 @@ async function boot(){const tm=setTimeout(()=>{dead=window.fin.fehler||'Die Date
  db.doc('fix/holz').onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;D.w=s.data()||{};render();restore()},bad);
  db.collection('privat').onSnapshot(s=>{D.p=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));render()},bad);db.collection('buchungen').onSnapshot(s=>{D.b=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));render()},bad);db.doc('fix/regeln').onSnapshot(s=>{D.r=s.data()||{}},bad);
  db.doc('fix/urlaub').onSnapshot(s=>{D.u=s.data()||{};render()},bad);
+ db.collection('anlage').onSnapshot(s=>{D.an=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));render()},bad);
  db.doc('fix/einmalig').onSnapshot(s=>{D.x=s.data()||{};render()},bad);
  db.doc('fix/kredite').onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;D.k=s.data()||{};render();restore()},bad);
  db.doc('fix/posten').onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;D.f=s.data()||{p:{}};render();restore()},bad)}

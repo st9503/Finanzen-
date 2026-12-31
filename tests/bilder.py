@@ -35,6 +35,18 @@ DATEN += [
     ("fix/urlaub", {"u": {"u1": {"name": "Städtereise", "jahr": JAHR, "kosten": 600, "pos": 1}, "u2": {"name": "Wandern", "jahr": JAHR - 1, "kosten": 900, "pos": 1}}}),
     ("fix/einmalig", {"e": {"x1": {"name": "Neue Küche", "pos": 1, "p": [{"n": "Schränke", "b": 4000, "j": JAHR}, {"n": "Geräte", "b": 1500, "j": JAHR}, {"n": "Alte Küche verkauft", "b": -500, "j": JAHR}]},
                             "x2": {"name": "Fahrrad", "pos": 2, "jahr": JAHR, "kosten": 800}}})]
+DATEN += [("anlage/liste", {"a": {"awohnung": {"name": "Musterwohnung", "art": "immo", "pos": 1}}})]
+for jahr, bis in ((JAHR - 1, 12), (JAHR, 9)):
+    b = []
+    for m in range(1, bis + 1):
+        tag = f"{jahr}-{m:02}-0"
+        b += [{"id": f"m{m}", "d": tag + "1", "h": "Mieter Beispiel", "a": 700 if jahr < JAHR else 720, "c": "miete"}, {"id": f"w{m}", "d": tag + "2", "h": "Verwaltung Beispiel", "a": -230, "c": "hausgeld"},
+              {"id": f"r{m}", "d": tag + "5", "h": "Rücklage Beispiel", "a": -200, "c": "rueck"}]
+        if m % 3 == 2:
+            b.append({"id": f"g{m}", "d": tag + "8", "h": "Stadt Beispiel", "a": -55, "c": "steuer"})
+        if m == 6:
+            b.append({"id": "rep", "d": tag + "9", "h": "Handwerker Beispiel", "a": -180, "c": "rep"})
+    DATEN.append((f"anlage/awohnung-{jahr}", {"b": b}))
 KOPF = '"Buchungsdatum";"Wertstellung";"Status";"Zahlungspflichtige*r";"Zahlungsempfänger*in";"Verwendungszweck";"Umsatztyp";"IBAN";"Betrag (€)";"Kundenreferenz"\n'
 KONTO = KOPF + "\n".join(f'"{t}.10.30";"{t}.10.30";"Gebucht";"Beispiel";"{h}";"{z}";"Ausgang";"";"{b}";"{i}"' for i, (t, h, z, b) in enumerate([
     ("02", "Edeka", "VISA Debitkartenumsatz", "-54,20"), ("03", "Stromwerk Beispiel", "Strom", "-80,00"), ("04", "dm-drogerie markt", "VISA Debitkartenumsatz", "-18,75"),
@@ -60,6 +72,9 @@ def main():
             t.goto(s.url)
             t.wait_for_selector("[data-zimp]")
             bild("eigene")
+            t.click("[data-es=a]")
+            bild("anlagen")
+            t.click("[data-es=m]")
             t.click("#tg")
             bild("gemeinsame")
             t.click("[data-cha=j]")

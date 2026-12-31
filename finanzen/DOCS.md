@@ -30,16 +30,16 @@ beginnt die Person leer.
 In beiden Bereichen führt **Umsätze importieren** zum selben Import:
 
 1. Datei auswählen. Die App erkennt die Bank und zeigt Konto, Zeitraum und Anzahl der Buchungen.
-2. Festlegen, ob die Buchungen zu „Eigene“ oder „Gemeinsame“ gehören. Beim nächsten Mal ist das Ziel für dieses Konto
+2. Festlegen, ob die Buchungen zu „Eigene“, „Gemeinsame“ oder einer Immobilie gehören. Beim nächsten Mal ist das Ziel für dieses Konto
    schon ausgewählt, du kannst es aber immer ändern.
 3. Prüfen und übernehmen.
 
-| Bank | Datei | Eigene | Gemeinsame |
+| Bank | Datei | Eigene und Anlagen | Gemeinsame |
 |---|---|:---:|:---:|
 | DKB | Umsatzliste als CSV | ja | ja |
 | C24 | Transaktionen als CSV | ja | ja |
 | Revolut | Kontoauszug als CSV, nur Euro | ja | ja |
-| Bank Norwegian | Kreditkarte als Excel | ja | nein |
+| Bank Norwegian | Kreditkarte als Excel | nur Eigene | nein |
 
 - **Kein Doppeltzählen:** Schon importierte Buchungen erkennt die App. Du kannst dieselbe Datei beliebig oft einlesen.
 - Sind Buchungen schon im anderen Bereich importiert, weist die App darauf hin.
@@ -116,6 +116,30 @@ Jeder Posten hat einen Betrag, der monatlich oder jährlich bezahlt wird.
 
 Zahlst du so etwas vom Gemeinschaftskonto, wähle beim Kontoauszug „Nicht gemeinsam“, sonst zählt es doppelt.
 
+## Anlagen: vermietete Immobilie
+
+Unter **Eigene → Anlagen** siehst du, was von der Miete übrig bleibt. Den Bereich sieht nur die angemeldete Person.
+
+1. **Immobilie anlegen** und benennen. Mehrere sind möglich.
+2. **Umsätze importieren** und die Immobilie als Ziel wählen. Am besten eignet sich ein eigenes Mietkonto.
+3. Unbekannte Empfänger einmal zuordnen. Die Auswahl gilt auch für die nächsten Importe.
+
+| Kategorie | Zählt als |
+|---|---|
+| Miete, Nebenkosten-Abrechnung | Einnahme |
+| Hausgeld, Grundsteuer & Abgaben, Reparaturen, Sonstiges | Kosten |
+| Rücklage | wird angezeigt, zählt aber nicht als Kosten |
+| Nicht zählen | gar nicht, zum Beispiel Privates, Umbuchungen oder Einkommensteuer |
+
+- **Überschuss** = Einnahmen minus Kosten, nach dem **Tag der Zahlung**. Eine Nachzahlung für das Vorjahr zählt also in dem
+  Jahr, in dem sie eingeht.
+- Erstattungen, etwa von der Hausverwaltung, senken die Kosten ihrer Kategorie.
+- Zahlungen von einem anderen Konto trägst du mit **Eintragen** von Hand nach.
+- Tippe auf eine Kategorie, um einzelne Buchungen umzusortieren.
+- Zusätzlich zu Datum, Name und Betrag wird hier der Verwendungszweck gespeichert, ohne IBAN.
+
+Die Übersicht ist keine Steuerberechnung. Abschreibung und Kreditzinsen kommen darin nicht vor.
+
 ## Diagramme
 
 - **Monate:** ein Balken je Monat, aufgeteilt nach Kategorien. Antippen zeigt die Einzelheiten darunter.
@@ -134,12 +158,13 @@ Zahlst du so etwas vom Gemeinschaftskonto, wähle beim Kontoauszug „Nicht geme
 | Jährliche Fixkosten | ein Zwölftel je Monat |
 | Urlaub im Banner | Urlaube des laufenden Jahres geteilt durch 12, einstellbar: aus, separat oder eingerechnet |
 | Gesamtkosten des Jahres | Fixkosten der erfassten Monate samt Abrechnungen, variable Kosten und Urlaube |
+| Überschuss einer Immobilie | Einnahmen minus Kosten des gewählten Jahres, ohne Rücklage |
 | Größere Ausgaben | nie im Banner, in den Gesamtkosten des Jahres nur auf Wunsch |
 
 - **Der laufende Monat** zählt nicht in den Schnitt, weil er noch unvollständig ist.
 - Sind weniger als 12 Monate erfasst, nimmt die App die vorhandenen und schreibt es dazu.
 - **Unvollständige Jahre** zählen nicht in den Schnitt pro Jahr.
-- „Eigene“ und „Gemeinsame“ werden nirgends zusammengerechnet.
+- „Eigene“, „Gemeinsame“ und Anlagen werden nirgends zusammengerechnet.
 - „p. P.“ heißt pro Person: die Hälfte des gemeinsamen Betrags.
 
 ## Sicherung

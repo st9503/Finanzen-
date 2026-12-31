@@ -25,7 +25,7 @@ function liesUmsatz(c){const sp=x=>spalte(c.k,x),i={d:sp(/^Buchungs(datum|tag)/i
   const z=g(r,'z'),karte=/debitkarte|kartenumsatz|visa/i.test(z),pp=/paypal/i.test(g(r,'e'))||/paypal/i.test(g(r,'v'));let h=g(r,'e');
   if(pp)h=ppName(h,z);else if(a>0&&!karte&&g(r,'v'))h=g(r,'v');h=hName(h,pp);
   const base=[...d.split('-'),a,h,g(r,'r')].join('|'),ib=karte||pp?'':g(r,'i').replace(/\s/g,''),ls=!karte&&!!g(r,'g');zahl[base]=(zahl[base]||0)+1;
-  A.push({id:hash(base+'|'+zahl[base]),d,h,pp,a,z,karte,s:ib?'i'+hash(ib):'',e4:ib.slice(-4),ub:!karte&&!pp&&!ls,ls,kc:'',lohn:istLohn(a,z),anl:ANL.test(norm(h+' '+z))})}
+  A.push({id:hash(base+'|'+zahl[base]),d,h,pp,a,z,karte,s:ib?'i'+hash(ib):'',e4:ib.slice(-4),ub:!karte&&!pp&&!ls,ls,kc:'',lohn:istLohn(a,z),anl:ANL.test(norm(h+' '+z)),ich:!karte&&!!g(r,'v')&&norm(g(r,'v'))===norm(g(r,'e'))})}
  return{A,vor,un}}
 function liesC24(c){const sp=x=>spalte(c.k,x),i={t:sp(/^Transaktionstyp/i),d:sp(/^Buchungsdatum/i),kd:sp(/^Karteneinsatz/i),a:sp(/^Betrag/i),h:sp(/^Zahlungsempf/i),i:sp(/^IBAN$/i),z:sp(/^Verwendungszweck/i),k:sp(/^Kategorie/i),u:sp(/^Unterkategorie/i),n:sp(/^Kontonummer/i)},g=(r,k)=>i[k]<0?'':(r[i[k]]||'').trim(),A=[],zahl={};let un=0,nr='';
  for(const r of c.z){const m=/^\d\d\.\d\d\.\d{4}$/.test(g(r,'d')),a=parse(g(r,'a'));if(!m||a===null||Number.isNaN(a)){un++;continue}

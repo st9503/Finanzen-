@@ -4,7 +4,7 @@ Haushaltsbuch als App (früher Add-on) für Home Assistant OS. Eigene und gemein
 alle Daten liegen lokal in Home Assistant.
 
 - **Eigene:** Import des C24-Exports von Gehalt zu Gehalt, Aufteilung der Kreditkarte von Bank Norwegian, Kategorien
-- **Gemeinsame:** Import der DKB-Umsatzliste, Fixkosten mit taggenauem Verlauf, Abrechnungen, Urlaube
+- **Gemeinsame:** Import der DKB-Umsatzliste, Fixkosten mit taggenauem Verlauf, Abrechnungen, Urlaube und größere Ausgaben
 - Folgt dem Theme von Home Assistant, Zugriff nur für freigeschaltete Personen
 
 Bankdateien werden im Browser gelesen und nicht hochgeladen. Gespeichert werden nur die Angaben, die die App anzeigt.

@@ -10,7 +10,7 @@ DATA = os.environ.get("FIN_DATA", "/data")
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
 # Nur der Ingress-Proxy des Supervisors darf zugreifen. Er setzt die Benutzer-Header selbst.
 ERLAUBT = set(x.strip() for x in os.environ.get("FIN_ALLOW", "172.30.32.2").split(","))
-PFAD = re.compile(r"^(?:(?:eigene|gemeinsam|energie)/\d{4}|buchungen/\d{4}-\d{2}|privat/(?:\d{4}-\d{2}|regeln|karte)|fix/(?:posten|kredite|holz|regeln|urlaub))$", re.ASCII)
+PFAD = re.compile(r"^(?:(?:eigene|gemeinsam|energie)/\d{4}|buchungen/\d{4}-\d{2}|privat/(?:\d{4}-\d{2}|regeln|karte)|fix/(?:posten|kredite|holz|regeln|urlaub|einmalig))$", re.ASCII)
 EIGEN = ("eigene/", "privat/")  # gehört nur der angemeldeten Person
 MAX = 10_000_000
 lock = threading.RLock()

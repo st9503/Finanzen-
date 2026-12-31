@@ -1,3 +1,9 @@
+## 1.19.0
+
+- Der Reiter „Urlaub“ heißt jetzt „Einmalig“ und hat einen zweiten Bereich für größere Ausgaben, zum Beispiel Hochzeit, Sanierung oder Auto
+- Größere Ausgaben als Gesamtbetrag oder mit Einzelpositionen, auch über mehrere Jahre und mit Geld zurück
+- Sie zählen nie zu den Kosten im Monat und stehen in der Jahreskarte in einer eigenen Zeile. Urlaube bleiben unverändert
+
 ## 1.18.0
 
 - Export mit Passwort verschlüsselt (AES-256), beim Import fragt die App danach. Ältere Exporte lassen sich weiter einlesen

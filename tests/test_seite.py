@@ -18,8 +18,8 @@ C24 = "\n".join([KOPF,
     zeile("SEPA-Überweisung", "24.03.2031", "3000,00", "Beispiel GmbH", "TESTIBAN00010001", "Lohn/Gehalt", "Einkommen", "Lohn/ Gehalt"),
     zeile("SEPA-Lastschrift", "28.02.2031", "-100,00", "Bank Norwegian", "TESTIBAN00020002"),
     zeile("Kartenzahlung", "10.03.2031", "-50,00", "Rewe", kat="Lebensmittel"),
-    zeile("Echtzeit-Überweisung", "05.03.2031", "-400,00", "Mintos", "TESTIBAN00030003"),
-    zeile("Echtzeit-Überweisung", "04.03.2031", "150,00", "Mintos", "TESTIBAN00030003"),
+    zeile("Echtzeit-Überweisung", "05.03.2031", "-400,00", "Beispiel Invest", "TESTIBAN00030003"),
+    zeile("Echtzeit-Überweisung", "04.03.2031", "150,00", "Beispiel Invest", "TESTIBAN00030003"),
     zeile("SEPA-Überweisung", "24.02.2031", "3000,00", "Beispiel GmbH", "TESTIBAN00010001", "Lohn/Gehalt", "Einkommen", "Lohn/ Gehalt")])
 
 
@@ -68,11 +68,35 @@ class SeiteTest(unittest.TestCase):
                 self.assertFalse(seite.evaluate("document.getElementById('dlg').open"))
                 self.assertEqual(seite.evaluate("document.documentElement.scrollWidth"), 390)
                 seite.click("#mn")
+                seite.click("[data-export]")
                 with seite.expect_download() as d:
-                    seite.click("#exgo")
+                    seite.click("[data-offen]")
                 with open(d.value.path(), encoding="utf-8") as f:
                     self.assertEqual(json.load(f)["docs"], docs)
                 self.assertRegex(d.value.suggested_filename, r"^finanzen-\d{4}-\d\d-\d\d\.json$")
+                seite.fill("#i-pw", "Testpasswort 1")
+                seite.fill("#i-pw2", "Testpasswort 2")
+                seite.click("#f .pri")
+                self.assertIn("nicht gleich", seite.inner_text("#er"))
+                seite.fill("#i-pw2", "Testpasswort 1")
+                with seite.expect_download() as d:
+                    seite.click("#f .pri")
+                with open(d.value.path(), encoding="utf-8") as f:
+                    text = f.read()
+                self.assertNotIn("Rewe", text)
+                s.ruf("api/merge", "anna", {"pfad": "eigene/2031", "daten": {"m": {"03": None}}})
+                seite.click("#dx")
+                seite.click("#mn")
+                seite.set_input_files("#i-file", {"name": "sicherung.json", "mimeType": "application/json", "buffer": text.encode()})
+                seite.fill("#i-epw", "falsches Passwort")
+                seite.press("#i-epw", "Enter")
+                seite.wait_for_selector("#er:has-text('falsch')")
+                seite.fill("#i-epw", "Testpasswort 1")
+                seite.click("#imgo")
+                seite.wait_for_selector("#imgo:has-text('Daten ersetzen')")
+                seite.click("#imgo")
+                seite.wait_for_selector("#dlg", state="hidden")
+                self.assertEqual(s.ruf("api/daten")["docs"], docs)
                 self.assertEqual(fehler, [])
                 b.close()
         finally:

@@ -24,7 +24,7 @@ python3 bauen.py
 python3 -m unittest discover tests
 ```
 
-Der Browsertest braucht `playwright` und wird sonst übersprungen. Eine neue Version erscheint in Home Assistant,
+Die Tests brauchen `cryptography`. Der Browsertest braucht `playwright` und wird sonst übersprungen. Eine neue Version erscheint in Home Assistant,
 sobald `version` in `finanzen/config.yaml` steigt. Dazu gehört ein Eintrag in `finanzen/CHANGELOG.md`.
 
 **Keine echten Bankdateien oder Exporte einchecken.** Die Tests verwenden nur erfundene Buchungen.

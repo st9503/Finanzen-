@@ -1,3 +1,12 @@
+## 1.18.0
+
+- Export mit Passwort verschlüsselt (AES-256), beim Import fragt die App danach. Ältere Exporte lassen sich weiter einlesen
+- Anlageplattformen erkennt die App nicht mehr am Namen. Bereits gemerkte Empfänger bleiben zugeordnet
+- Import: Die Datei einer anderen Person ohne gemeinsame Daten löscht nicht mehr die vorhandenen gemeinsamen Daten
+- Sicherheit: Der Browser führt nur noch die mitgelieferten Skripte aus
+- Fehlerhafte Werte werden mit einer klaren Meldung abgelehnt
+- Kleinere Absicherungen bei Import, Urlaub und Detailansichten
+
 ## 1.17.1
 
 - Export funktioniert auch in der Android-App von Home Assistant und meldet, ob es geklappt hat

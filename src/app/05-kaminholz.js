@@ -31,7 +31,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const er=t=>$('er').text
  else if(D_.k==='f')saveFix(er);else if(D_.k==='v')saveFrueher(er);else if(D_.k==='e')saveEnde(er);else if(D_.k==='a')saveAbr(er)});
 $('f').addEventListener('input',e=>{if(D_?.k==='m'&&!/^i-[my]$/.test(e.target.id)){(D_.hand??={})[e.target.id]=e.target.value;total()}});
 $('f').addEventListener('change',e=>{if(/^i-[my]$/.test(e.target.id)&&D_.k==='m'){D_.m=+$('i-m').value;D_.y=+$('i-y').value;{const hand=D_.hand||{};fill(mon(D_.t,D_.y,D_.m));for(const k in hand)$(k).value=hand[k]}total()}});
-$('dlg').addEventListener('close',()=>{D_=null});$('dlg').addEventListener('click',e=>{if(e.target.closest('#dx'))$('dlg').close()});
+$('dlg').addEventListener('close',()=>{if(!$('dlg').open)D_=null});$('dlg').addEventListener('click',e=>{if(e.target.closest('#dx'))$('dlg').close()});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(q('[data-x]'))$('dlg').close();
  else if(b=q('[data-m]')){S.m=+b.dataset.m;render();$('out').querySelector(`[data-m="${S.m}"]`)?.focus({preventScroll:true})}

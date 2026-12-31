@@ -3,7 +3,7 @@ function leiste(t,h='',aus=false){const l=$('ib');l.hidden=false;l.querySelector
 // Eigene Ausgaben aus dem C24-Export, von Gehalt zu Gehalt. Gespeichert je Person: Datum, Name, Betrag, Zuordnung
 let PI=null,pFehler='';
 const PK=[['ein','Einnahmen','ein','c1'],['aus','Ausgaben','aus','c0'],['gem','Gemeinschaftskonto','leute','c3'],['inv','Investieren / Sparen','inv','c2'],['x','Nicht zählen','x','c4']],PN=Object.fromEntries(PK.map(k=>[k[0],k[1]])),pTile=k=>{const q=PK.find(x=>x[0]===k)||PK[4];return tile(q[2],q[3])};
-const ANL=/trade ?republic|scalable|flatex|comdirect depot|bondora|go ?grow|mintos|quanloop|ff forest|bitpanda|coinbase|\binvest(or|ment)?\b|\bwithdrawal\b|\bdeposit to\b|\buser no\b|repayment|sparplan|wertpapier/;
+const ANL=/\binvest(or|ment)?\b|\bwithdrawal\b|\bdeposit to\b|\buser no\b|repayment|sparplan|wertpapier/;
 const pD=s=>new Date(s+'T12:00:00'),pT=(a,b)=>Math.round((pD(b)-pD(a))/864e5),pPlus=(s,t)=>{const d=pD(s);d.setDate(d.getDate()+t);return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`},pKey=(k,m)=>{const[y,q]=k.split('-').map(Number),i=y*12+q-1+m;return`${Math.floor(i/12)}-${pad(i%12+1)}`},pMon=k=>MN[+k.slice(5)-1],pDoc=k=>D.p?.[k],pLang=s=>`${+s.slice(8)}. ${MN[+s.slice(5,7)-1]}`;
 const pReg=()=>D.p?.regeln?.r||{};
 function pLese(buf){const c=csv(text(buf)),sp=x=>c.k.findIndex(h=>x.test(h.trim()));if(!c||sp(/^Transaktionstyp/i)<0||sp(/^IBAN$/i)<0)throw new Error('Das ist kein C24-Export. Bitte die Transaktionen in C24 als CSV exportieren.');
@@ -56,7 +56,7 @@ function privatseite(){$('years').innerHTML='';$('yrow').hidden=true;$('add').hi
  ${N.length?`<section class="card"><h2>Neue Empfänger (${N.length})</h2><p class="mut">Passt der Vorschlag, musst du nichts tun. Beim Übernehmen merkt sich die App die Zuordnung. Bei Anlageplattformen („Investieren“) werden Ein- und Auszahlungen verrechnet.</p>${N.map(pEmpf).join('')}</section>`:''}
  ${A.length?`<details class="card" data-pd="emp"${PI.auf.emp?' open':''}><summary>Bekannte Empfänger (${A.length})</summary>${A.map(pEmpf).join('')}</details>`:''}
  <p class="mut" style="padding:0 4px 8px">${PI.vor?`${PI.vor} ${PI.vor>1?'Buchungen':'Buchung'} vor dem ersten Gehalt ausgelassen. `:''}${PI.un?`${PI.un} Zeilen nicht lesbar. `:''}</p>`}
-async function pUeber(){if(!PI||busy||!PI.w.size&&!PI.nurK)return;busy=true;const alt=pAlt(),W=PI.Z.filter(z=>PI.w.has(z.key)),werte={},docs={};
+async function pUeber(){if(!PI||busy||!PI.w.size&&!PI.nurK)return;const alt=pAlt(),W=PI.Z.filter(z=>PI.w.has(z.key)),werte={},docs={};
  for(const z of W){const{X,fremd,s}=pRechne(z.key);werte[z.key]=s;docs[z.key]={von:z.von,bis:z.bis,b:[...X.map(pZeile),...fremd]}}
  // Verschobene Buchungen auch in Zeiträumen nachführen, die nicht ausgewählt sind
  const an={};for(const b of PI.A){const w=pIn(b),o=alt[b.id]?.per;if(w===o||!b.mv&&!PI.w.has(w))continue;if(o&&!PI.w.has(o))an[o]??=[];if(!PI.w.has(w)&&b.mv)(an[w]??=[]).push(b)}
@@ -68,7 +68,7 @@ async function pUeber(){if(!PI||busy||!PI.w.size&&!PI.nurK)return;busy=true;cons
  const C=kRegeln(),cn={},cz={};for(const b of PI.A.flatMap(b=>b.t&&b.k==='aus'?b.t:[b]))if((b.par||b.k==='aus'&&!AGk(b))&&PI.w.has(pIn(b.par||b))&&(b.kg||b.ku)){const q=kKey(b);if(!(q in cn&&!b.kg)&&C[q]?.c!==b.c){cn[q]={n:b.h,z:kZw(b)||null,c:b.c};cz[q]=C[q]??null}}
  if(Object.keys(rn).length||Object.keys(cn).length){neu.push({pfad:'privat/regeln',daten:{r:rn,c:cn}});zur.push({pfad:'privat/regeln',daten:{r:rz,c:cz}})}
  const ko=kkRest();if(ko){const o=D.p?.karte||{};neu.push({pfad:'privat/karte',daten:ko});zur.push({pfad:'privat/karte',daten:{o:o.o??null,z:o.z??null,stand:o.stand??null}})}
- if(!neu.length){busy=false;return}
+ if(!neu.length)return;busy=true;
  if(!W.length){try{window.fin.nimm(await window.fin.ruf('api/merge',{aenderungen:neu}));PI=null;S.t='e';view('');try{location.replace('#start')}catch{}toast('Kreditkarte gemerkt',async()=>{try{window.fin.nimm(await window.fin.ruf('api/merge',{aenderungen:zur}));toast('Rückgängig gemacht')}catch(e){toast(e.message)}})}catch(e){toast(e.message)}finally{busy=false}return}
  try{window.fin.nimm(await window.fin.ruf('api/merge',{aenderungen:neu}));const N=W.map(z=>pMon(z.key)),q=(W.filter(z=>!z.offen).at(-1)||W.at(-1)).key;PI=null;S.t='e';S.y=+q.slice(0,4);S.m=+q.slice(5);view('');try{location.replace('#start')}catch{}
   toast(`${N.length>4?`${N.length} Monate`:N.length>1?N.slice(0,-1).join(', ')+' und '+N.at(-1):N[0]} übernommen`,async()=>{try{window.fin.nimm(await window.fin.ruf('api/merge',{aenderungen:zur}));toast('Rückgängig gemacht')}catch(e){toast(e.message)}})}

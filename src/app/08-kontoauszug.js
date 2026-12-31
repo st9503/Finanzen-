@@ -61,13 +61,13 @@ function importseite(){$('years').innerHTML='';$('yrow').hidden=true;$('add').hi
  ${S0.length?`<details class="card" id="schon"${IMP.auf.schon?' open':''}><summary>Bereits importiert (${S0.length})</summary><p class="mut">Mit deinen gespeicherten Kategorien. Du musst nichts prüfen, kannst sie hier aber ändern.</p>${S0.map(b=>bz(b,b.a<0?'Rückerstattung':'')).join('')}</details>`:''}
  ${H.length?`<details class="card" id="aus"${IMP.auf.aus?' open':''}><summary>Ausgeblendet (${H.length})</summary><p class="mut">Fixkosten und Zahlungseingänge. Zum Zurückholen eine Kategorie wählen.</p>${H.map(b=>bz(b,b.f?esc(b.f):b.a<0?'Eingang':'')).join('')}</details>`:''}
  <p class="mut" style="padding:0 4px 8px">${IMP.vor?`${IMP.vor} vorgemerkte Umsätze ausgelassen. `:''}${IMP.un?`${IMP.un} Zeilen nicht lesbar. `:''}</p>`}
-async function uebernehmen(){if(!IMP||busy)return;busy=true;const{X,fremd,basis,s}=rechne(),[y,m]=IMP.m.split('-').map(Number),a=D.g?.[y]?.m?.[pad(m)]||{},dok=D.b?.[IMP.m],reg={};
+async function uebernehmen(){if(!IMP||busy)return;const{X,fremd,basis,s}=rechne(),[y,m]=IMP.m.split('-').map(Number),a=D.g?.[y]?.m?.[pad(m)]||{},dok=D.b?.[IMP.m],reg={};
  for(const b of IMP.A)if(b.d.startsWith(IMP.m)&&(b.c||b.u)&&b.k!=='x'&&!allg(b)&&!(b.a<0&&b.k==='h')&&!(b.fid&&b.k==='h'))reg[schluessel(b)]=b.k;
  const ver={};for(const b of X)if(b.fid&&b.k==='h'&&!b.karte&&!b.pp&&!b.pid)ver[schluessel(b)]=b.fid;
  const bu=[...X.filter(b=>b.k!=='h'||b.alt||b.c&&!b.oh).map(({id,d,h,a,k})=>({id,d,h,a,k})),...fremd],w=(werte,b,bs)=>[{pfad:'gemeinsam/'+y,daten:{jahr:y,m:{[pad(m)]:werte}}},{pfad:'buchungen/'+IMP_m,daten:{b,basis:bs}}],IMP_m=IMP.m;
  const zur=w(Object.fromEntries(K.g.map(([k])=>[k,a[k]??null])),dok?.b||null,dok?.basis||null);
  const weg=(neu,alt)=>Object.fromEntries(Object.keys(neu).map(k=>[k,alt?.[k]??null]));zur.push({pfad:'fix/regeln',daten:{r:weg(reg,D.r?.r),f:weg(ver,D.r?.f)}});
- try{window.fin.nimm(await window.fin.ruf('api/merge',{aenderungen:[...w(s,bu,basis),{pfad:'fix/regeln',daten:{r:reg,f:ver}}]}));IMP=null;S.y=y;S.m=m;S.sub='v';view('');try{location.replace('#gemeinsame')}catch{}
+ busy=true;try{window.fin.nimm(await window.fin.ruf('api/merge',{aenderungen:[...w(s,bu,basis),{pfad:'fix/regeln',daten:{r:reg,f:ver}}]}));IMP=null;S.y=y;S.m=m;S.sub='v';view('');try{location.replace('#gemeinsame')}catch{}
   toast(`${MN[m-1]} ${y} übernommen`,async()=>{try{window.fin.nimm(await window.fin.ruf('api/merge',{aenderungen:zur}));toast('Rückgängig gemacht')}catch(e){toast(e.message)}})}
  catch(e){toast(e.message)}finally{busy=false}}
 function openBuch(id){const[y,m]=id.split('-').map(Number),L=(D.b?.[id]?.b||[]).filter(b=>b.k!=='h'),G=[...K.g,['x','Nicht gemeinsam']].map(([k,l])=>{const Q=L.filter(b=>b.k===k);return{k,l,Q,s:r2(Q.reduce((t,b)=>t+b.a,0))}}).filter(g=>g.Q.length).sort((a,b)=>(a.k==='x')-(b.k==='x')||b.s-a.s),mx=Math.max(1,...G.map(g=>g.s)),Z=G.filter(g=>g.k!=='x');D_={k:'d'};
@@ -81,7 +81,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(q(
 // Kategorie antippen: Ausgaben je Händler
 const MARKEN=['Aldi','REWE','Lidl','Edeka','Kaufland','Penny','Netto','Norma','Amazon','Rossmann','Fressnapf','Zooplus','IKEA'];
 function marke(b){const s=norm(b.h);if(BR[0][1].test(s))return'dm';return MARKEN.find(m=>new RegExp(`\\b${m.toLowerCase()}\\b`).test(s))||b.h}
-function openKat(k,id){const[y,m]=id.split('-').map(Number),L=(D.b?.[id]?.b||[]).filter(b=>b.k===k),ges=n(mon('g',y,m)?.[k]),G={};
+function openKat(k,id){const[y,m]=id.split('-').map(Number),L=(D.b?.[id]?.b||[]).filter(b=>b.k===k),ges=n(mon('g',y,m)?.[k]),G=Object.create(null);
  for(const b of L){const l=marke(b),q=l===b.h?schluessel(b)||norm(l):norm(l);(G[q]??={l,b:[],s:0}).b.push(b);G[q].s=r2(G[q].s+b.a)}
  const Q=Object.values(G).sort((a,b)=>b.s-a.s),of=r2(ges-L.reduce((t,b)=>t+b.a,0)),mx=Math.max(1,...Q.map(g=>g.s),of),c=CI.g[KI(k)];D_={k:'d'};
  $('f').innerHTML=`${dKopf(`${KN[k]} im ${MN[m-1]} ${y}`,dEu(ges),L.length?`${dAnz(L.length)} bei ${Q.length} ${Q.length>1?'Händlern':'Händler'}`:'')}<div style="margin-top:12px">${Q.map(g=>dZeile(k,c,g.l,g.s,mx,dTage(g.b,1,'Rückerstattung'))).join('')}${Math.abs(of)>.004?`<div class="kv" style="margin-top:8px"><span>Von Hand eingetragen</span><span>${dEu(of)}</span></div>`:''}</div>${L.length?'':'<p class="mut">Sobald du den Kontoauszug für diesen Monat importierst, siehst du hier die einzelnen Händler.</p>'}${dZu}`;show()}

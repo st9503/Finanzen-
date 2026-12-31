@@ -1,3 +1,11 @@
+## 1.26.0
+
+- Immobilie: Mietvertrag mit Kaltmiete und Vorauszahlung für Nebenkosten, gültig ab einem Tag. Die App teilt die Miete danach auf und meldet fehlende Miete
+- Abrechnungen gelten für ein Jahr: Die App erkennt es am Buchungstext oder nimmt das Vorjahr, du kannst es ändern
+- Neue Karte „Nebenkosten“: tatsächliche Kosten im Vergleich zur Vorauszahlung und was nicht umgelegt wurde
+- Jahreswerte wahlweise nach Zahlung oder nach Abrechnungsjahr
+- Bessere Vorschläge: Unbekanntes von einem bekannten Empfänger bekommt dessen Kategorie
+
 ## 1.25.0
 
 - Neuer Bereich „Eigene → Anlagen“: vermietete Immobilie mit Miete, Kosten, Überschuss und Rücklage aus den Umsätzen des Mietkontos

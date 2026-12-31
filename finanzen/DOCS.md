@@ -138,6 +138,25 @@ Unter **Eigene → Anlagen** siehst du, was von der Miete übrig bleibt. Den Ber
 - Tippe auf eine Kategorie, um einzelne Buchungen umzusortieren.
 - Zusätzlich zu Datum, Name und Betrag wird hier der Verwendungszweck gespeichert, ohne IBAN.
 
+### Mietvertrag und Nebenkosten
+
+Trag unter **Mietvertrag** Kaltmiete und Vorauszahlung für Nebenkosten ein, jeweils gültig ab einem Tag. Ein erfundenes Beispiel:
+
+| | |
+|---|---:|
+| Vorauszahlung, 12 × 150 € | 1.800 € |
+| Nachzahlung des Mieters für dieses Jahr | 240 € |
+| **Tatsächliche Nebenkosten** | **2.040 €**, also 170 € pro Monat |
+
+- **Abrechnungen mit dem Mieter** gehören zu „Nebenkosten-Abrechnung“, egal ob Nachzahlung oder Erstattung.
+- **Abrechnungen der Hausverwaltung** gehören zu „Hausgeld“, ebenfalls in beide Richtungen.
+- **Gilt für:** Steht eine Jahreszahl im Buchungstext, nimmt die App dieses Jahr, sonst das Vorjahr. Ändern kannst du es,
+  indem du auf die Kategorie tippst.
+- **Nach Zahlung** zeigt, was in dem Jahr auf dem Konto ein- und ausging. **Nach Abrechnung** rechnet Abrechnungen dem Jahr zu,
+  für das sie gelten. Bis beide Abrechnungen da sind, ist ein Jahr dort vorläufig.
+- **Bleibt an dir hängen** = Hausgeld samt Abrechnung und Abgaben minus tatsächliche Nebenkosten des Mieters.
+- Fehlt gegenüber dem Vertrag Miete, steht das oben im Banner der Immobilie.
+
 Die Übersicht ist keine Steuerberechnung. Abschreibung und Kreditzinsen kommen darin nicht vor.
 
 ## Diagramme

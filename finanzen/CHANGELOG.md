@@ -1,3 +1,8 @@
+## 1.21.0
+
+- Neue Ansicht „Jahresverlauf“ über den Balken: Monate aufaddiert und mit dem Vorjahr verglichen, in „Eigene“ und „Gemeinsame“
+- „Schnitt pro Kategorie“ antippen zeigt die Kategorie über die letzten 12 Monate mit Schnittlinie
+
 ## 1.20.0
 
 - Größere Ausgaben haben passende Symbole: Die App schlägt eines nach dem Namen vor, beim Bearbeiten lässt es sich ändern

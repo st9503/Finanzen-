@@ -1,3 +1,7 @@
+## 1.17.1
+
+- Export funktioniert auch in der Android-App von Home Assistant und meldet, ob es geklappt hat
+
 ## 1.17.0
 
 - Updates kommen jetzt über das Repository und erscheinen direkt in Home Assistant

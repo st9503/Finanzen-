@@ -1,5 +1,5 @@
 """Import im Browser mit erfundenen Buchungen: C24-Export und Kreditkarte."""
-import io, unittest, zipfile
+import io, json, unittest, zipfile
 from hilfe import Server
 
 try:
@@ -46,7 +46,7 @@ class SeiteTest(unittest.TestCase):
         try:
             with sync_playwright() as p:
                 b = p.chromium.launch()
-                seite = b.new_context(viewport={"width": 390, "height": 844}, extra_http_headers={
+                seite = b.new_context(accept_downloads=True, viewport={"width": 390, "height": 844}, extra_http_headers={
                     "X-Remote-User-Id": "anna", "X-Remote-User-Name": "anna"}).new_page()
                 fehler = []
                 seite.on("pageerror", lambda e: fehler.append(str(e)))
@@ -67,6 +67,12 @@ class SeiteTest(unittest.TestCase):
                 seite.click("#dx")
                 self.assertFalse(seite.evaluate("document.getElementById('dlg').open"))
                 self.assertEqual(seite.evaluate("document.documentElement.scrollWidth"), 390)
+                seite.click("#mn")
+                with seite.expect_download() as d:
+                    seite.click("#exgo")
+                with open(d.value.path(), encoding="utf-8") as f:
+                    self.assertEqual(json.load(f)["docs"], docs)
+                self.assertRegex(d.value.suggested_filename, r"^finanzen-\d{4}-\d\d-\d\d\.json$")
                 self.assertEqual(fehler, [])
                 b.close()
         finally:

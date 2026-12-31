@@ -1,3 +1,7 @@
+## 1.21.1
+
+- Jahresverlauf mit Achse in Euro, Hilfslinien, Markierung des gewählten Monats und Legende direkt über den Linien
+
 ## 1.21.0
 
 - Neue Ansicht „Jahresverlauf“ über den Balken: Monate aufaddiert und mit dem Vorjahr verglichen, in „Eigene“ und „Gemeinsame“

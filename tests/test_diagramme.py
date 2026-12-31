@@ -35,6 +35,7 @@ class DiagrammTest(unittest.TestCase):
                 # August läuft noch: 8 * 110 + 360 = 1.240 gegen 800
                 self.assertEqual(t.inner_text(".vz"), "1.240,00 €")
                 self.assertIn("440,00 € mehr als 2029 im selben Zeitraum. Der August läuft noch.", t.inner_text(".vk"))
+                self.assertEqual(t.locator('.ov s span').all_inner_texts(), ['0', '500', '1.000', '1.500 €'])
                 t.click("[data-m='2']")
                 self.assertIn("50,00 € mehr als 2029", t.inner_text(".vk"))
                 self.assertIn("Februar", t.inner_text("#out h2 >> nth=0"))

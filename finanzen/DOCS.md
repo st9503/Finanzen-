@@ -1,12 +1,12 @@
-# Finanzen
+# Finanzen: Handbuch
 
-**Erster Start:** Trage unter „Konfiguration“ deinen Vornamen und deinen Anmeldenamen von Home Assistant ein,
-speichere und starte das Add-on. Kennst du den Anmeldenamen nicht, öffne die App: Die Meldung nennt ihn.
+Haushaltsbuch für Home Assistant mit zwei getrennten Bereichen: **Eigene** (nur für dich sichtbar) und
+**Gemeinsame** (für alle freigeschalteten Personen). Alle Beispiele hier sind erfunden.
 
-Daten liegen in `/data/finanzen.db` des Add-ons und sind in Home-Assistant-Backups enthalten,
-wenn das Add-on mitgesichert wird. Während des Backups wird es kurz angehalten.
+## Erste Schritte
 
-**Zugriff:** Nur Personen aus der Konfiguration. Weitere Person hinzufügen, zum Beispiel:
+1. Unter **Konfiguration** für jede Person einen Vornamen und den Anmeldenamen von Home Assistant eintragen.
+   Mehrere Konten derselben Person trennst du mit Komma:
 
 ```yaml
 personen:
@@ -16,13 +16,124 @@ personen:
     benutzer: "ben"
 ```
 
-Nach jeder Änderung das Add-on neu starten.
+2. Speichern und die App starten. Nach jeder Änderung an der Konfiguration neu starten.
+3. Auf der Seite „Info“ am besten „Watchdog“ und „In Seitenleiste anzeigen“ einschalten.
+4. Die App öffnen und den ersten Monat eintragen oder importieren.
 
-**Export und Import:** In der App oben rechts unter „Einstellungen“. Der Export enthält die gemeinsamen
-Daten und die eigenen Ausgaben der angemeldeten Person. Mit Passwort ist die Datei verschlüsselt
-(scrypt und AES-256-GCM). Ohne das Passwort lässt sie sich nicht mehr öffnen.
+Kennst du den Anmeldenamen nicht, öffne einfach die App: Die Meldung nennt ihn.
 
-Eine verschlüsselte Datei lässt sich auch ohne die App öffnen, mit Python und dem Paket `cryptography`:
+Den Vornamen später nicht mehr ändern. Unter ihm sind die eigenen Ausgaben gespeichert, mit einem neuen Namen
+beginnt die Person leer.
+
+## Eigene Ausgaben
+
+Je Monat gibt es Einnahmen, Ausgaben und Investieren / Sparen. Du kannst sie von Hand eintragen oder importieren.
+
+### Import aus C24
+
+Exportiere die Transaktionen in C24 als CSV und wähle die Datei unter **C24 und Kreditkarte importieren**.
+
+- **Ein Monat reicht von Gehalt zu Gehalt.** Er heißt nach dem Kalendermonat, in dem seine Mitte liegt. Kommt das Gehalt
+  Ende Oktober, zählt dieser Zeitraum also zum November.
+- Exportiere vom Tag eines Gehalts bis zum nächsten Gehalt oder bis heute. Mehrere Monate in einer Datei sind möglich.
+- **Neue Empfänger** legt dir die App einmal zur Prüfung vor. Beim Übernehmen merkt sie sich deine Zuordnung.
+  Ändern kannst du sie unter Einstellungen → Empfänger zuordnen.
+- Bei „Investieren“ werden Ein- und Auszahlungen miteinander verrechnet.
+- Eine Buchung lässt sich in den Monat davor oder danach verschieben, wenn sie dort hingehört.
+- Den laufenden Monat kannst du beliebig oft neu einlesen, es entsteht nichts doppelt.
+
+Die Ausgaben werden auf acht Kategorien verteilt: Gemeinschaftskonto, Haus, Kreditkarte, Einkauf & Alltag,
+Freizeit & Restaurant, Verträge, Familie & Geschenke, Sonstiges. Tippe im Monat auf „Ausgaben“, um sie zu sehen.
+
+### Kreditkarte aufteilen
+
+Mit dem Excel-Export von Bank Norwegian wird aus der einen Abbuchung bei C24 die Liste der einzelnen Zahlungen.
+
+- Wähle die Excel-Dateien zusammen mit der C24-Datei aus oder reiche sie später nach.
+- Aufgeteilt wird nur, wenn die Summe **auf den Cent** zur Abbuchung passt.
+- Du brauchst meist zwei Dateien: den Monat der Abbuchung und den davor.
+- Noch nicht abgebuchte Zahlungen merkt sich die App und zeigt sie unter **Kreditkarte offen**. Sie zählen erst mit
+  der Abbuchung.
+- **Nicht zählen:** Einzelne Zahlungen lassen sich ausnehmen, zum Beispiel eine Urlaubsanzahlung, die schon unter
+  „Einmalig“ steht. Die Summe der Kreditkarte und die Ausgaben des Monats sinken um diesen Betrag. Die Ausgaben
+  entsprechen dann nicht mehr genau dem Geldabfluss vom Konto.
+
+## Gemeinsame Ausgaben
+
+### Variabel
+
+Die Kategorien sind Supermarkt, DM, Amazon, Restaurant, Sonstige und Katze. Am einfachsten füllst du sie über
+**Kontoauszug importieren** mit der CSV-Umsatzliste der DKB, am besten für einen ganzen Monat.
+
+- Fixkosten und Zahlungseingänge erkennt die App und blendet sie aus. Du findest sie unter „Ausgeblendet“.
+- Unbekannte Händler stehen unter **Bitte prüfen**. Deine Auswahl gilt auch für die nächsten Importe.
+- Rückerstattungen werden von ihrer Kategorie abgezogen.
+- „Nicht gemeinsam“ nimmt eine Buchung aus der Summe.
+- Weicht eine Fixkosten-Buchung vom hinterlegten Betrag ab, bietet die App an, den Betrag oder eine Abrechnung zu übernehmen.
+
+Die Umsatzlisten anderer Banken können andere Spaltennamen haben und werden dann abgelehnt.
+
+### Fixkosten
+
+Jeder Posten hat einen Betrag, der monatlich oder jährlich bezahlt wird.
+
+- **Neuer Betrag ab:** Ändert sich ein Preis, gibst du den Tag an. Frühere Monate behalten ihren alten Betrag.
+  Wechselt er mitten im Monat, wird nach Tagen aufgeteilt.
+- **Nur Korrektur** überschreibt einen Tippfehler ohne neuen Zeitraum.
+- **Beenden** lässt einen Posten ab einem Tag wegfallen, die Vorjahre bleiben erhalten. **Ganz löschen** entfernt ihn überall.
+- **Abrechnungen:** Nachzahlungen und Erstattungen verteilt die App auf den Zeitraum, für den sie gelten, nicht auf den
+  Tag der Zahlung.
+- Ist „In gemeinsame Kosten einrechnen“ aus, steht der Posten unter „Sonderfälle“ und zählt nirgends mit.
+
+### Einmalig
+
+- **Urlaube:** ein Gesamtbetrag je Reise für Anreise und Unterkunft. Ausgaben vor Ort gehören zu den variablen Kosten.
+- **Größere Ausgaben:** alles, was selten anfällt, zum Beispiel eine Küche, ein Auto oder eine Renovierung. Entweder als
+  Gesamtbetrag oder mit Einzelpositionen, auch über mehrere Jahre. „Geld zurück“ wird abgezogen, etwa eine Förderung
+  oder ein Verkauf.
+
+Zahlst du so etwas vom Gemeinschaftskonto, wähle beim Kontoauszug „Nicht gemeinsam“, sonst zählt es doppelt.
+
+## Diagramme
+
+- **Monate:** ein Balken je Monat, aufgeteilt nach Kategorien. Antippen zeigt die Einzelheiten darunter.
+- **Jahresverlauf:** die Monate ab Januar aufaddiert, daneben das Vorjahr. Tippst du auf einen Monat, wird bis genau
+  dorthin verglichen. Fehlen in einem der Jahre Monate, gibt es keinen Vergleich.
+- **Schnitt pro Kategorie:** Antippen zeigt die Kategorie über die letzten 12 abgeschlossenen Monate.
+
+## So wird gerechnet
+
+| Anzeige | Rechnung |
+|---|---|
+| Überschuss im Schnitt (Eigene) | Einnahmen minus Ausgaben, Schnitt der letzten 12 abgeschlossenen Monate |
+| Gespart (Eigene) | Schnitt von Investieren / Sparen im selben Zeitraum, schon im Überschuss enthalten |
+| Bleibt übrig (Monat) | Einnahmen minus Ausgaben minus Investieren / Sparen |
+| Kosten im Monat (Gemeinsame) | heutige Fixkosten plus Schnitt der variablen Kosten der letzten 12 abgeschlossenen Monate |
+| Jährliche Fixkosten | ein Zwölftel je Monat |
+| Urlaub im Banner | Urlaube des laufenden Jahres geteilt durch 12, einstellbar: aus, separat oder eingerechnet |
+| Gesamtkosten des Jahres | Fixkosten der erfassten Monate samt Abrechnungen, variable Kosten und Urlaube |
+| Größere Ausgaben | nie im Banner, in den Gesamtkosten des Jahres nur auf Wunsch |
+
+- **Der laufende Monat** zählt nicht in den Schnitt, weil er noch unvollständig ist.
+- Sind weniger als 12 Monate erfasst, nimmt die App die vorhandenen und schreibt es dazu.
+- **Unvollständige Jahre** zählen nicht in den Schnitt pro Jahr.
+- „Eigene“ und „Gemeinsame“ werden nirgends zusammengerechnet.
+- „p. P.“ heißt pro Person: die Hälfte des gemeinsamen Betrags.
+
+## Sicherung
+
+- **Export** unter Einstellungen → Exportieren. Er enthält die gemeinsamen Daten und nur deine eigenen Ausgaben.
+- **Mit Passwort** ist die Datei verschlüsselt (scrypt und AES-256-GCM). Bewahre das Passwort gut auf: Ohne es kann
+  niemand die Datei öffnen.
+- **Import** ersetzt die vorhandenen Daten. Stammt die Datei von einer anderen Person, werden nur die gemeinsamen Daten übernommen.
+- **Backups von Home Assistant** enthalten alle Daten, wenn die App mitgesichert wird. Während des Backups wird sie
+  kurz angehalten.
+
+Vor dem Entfernen der App unbedingt exportieren, denn dabei werden ihre Daten gelöscht.
+
+### Verschlüsselte Datei ohne die App öffnen
+
+Mit Python und dem Paket `cryptography`:
 
 ```python
 import base64, getpass, hashlib, json, sys, unicodedata
@@ -34,14 +145,30 @@ key = hashlib.scrypt(pw, salt=salz, n=2**16, r=8, p=2, maxmem=2**27, dklen=32)
 print(AESGCM(key).decrypt(nonce, daten, b"finanzen-2").decode())
 ```
 
-**Kontoauszug:** Der Import ist auf die CSV-Umsatzliste der DKB ausgelegt. Andere Banken können
-abweichende Spaltennamen haben und werden dann abgelehnt.
+### Notfall
 
-**C24-Export:** Unter „Eigene“ importieren. Die Buchungen werden je Person gespeichert und sind für
-andere Personen nicht sichtbar.
+Die Daten liegen in `/data/finanzen.db`. Die letzten 2.000 Änderungen stehen mit dem vorherigen Stand in der Tabelle `verlauf`.
 
-**Kreditkarte:** Der Excel-Export von Bank Norwegian teilt die Abbuchung bei C24 auf die Kategorien auf,
-wenn die Summe auf den Cent passt.
+## Datenschutz
 
-**Notfall:** Die letzten 2.000 Änderungen stehen mit dem vorherigen Stand in der Tabelle `verlauf`
-der Datenbank.
+- Bankdateien werden im Browser gelesen und nicht hochgeladen. Gespeichert werden Datum, Name, Betrag und Zuordnung,
+  bei gemerkten Empfängern auch der Verwendungszweck und die letzten vier Stellen der IBAN.
+- Im Betrieb schickt die App nichts ins Internet. Nur für Installation und Updates lädt Home Assistant Dateien herunter.
+- In der App sieht niemand die eigenen Ausgaben einer anderen Person. Wer Home Assistant als Admin verwaltet, kommt technisch
+  aber an alle gespeicherten Daten.
+
+## Häufige Fragen
+
+**„Der Benutzer ist nicht freigeschaltet“:** Den genannten Anmeldenamen in der Konfiguration eintragen und die App neu starten.
+
+**Die Kreditkarte wird nicht aufgeteilt:** Meist fehlt ein Monat. Lies auch die Excel-Datei des Monats vor der Abbuchung ein.
+
+**Ein Monat fehlt im Schnitt:** Der laufende Kalendermonat zählt erst, wenn er vorbei ist.
+
+**„In der Datei ist kein Gehaltseingang“:** Der C24-Export muss am Tag eines Gehalts beginnen oder an einen schon
+importierten Zeitraum anschließen.
+
+**Eine Buchung ist falsch zugeordnet:** Dieselbe Datei noch einmal einlesen, dort ändern und übernehmen.
+
+**Der Export kommt auf dem Handy nicht an:** Im Ordner „Downloads“ nachsehen. In der Android-App kann die Datei einen
+anderen Namen haben, sie endet auf `.json`.

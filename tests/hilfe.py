@@ -34,3 +34,13 @@ class Server:
         self.p.terminate()
         self.p.wait(5)
         self.ordner.cleanup()
+
+
+def importiere(seite, ziel, dateien):
+    """Zentraler Import bis zur Prüfung: Dateien wählen, Ziel festlegen, weiter."""
+    seite.click("[data-zimp]")
+    seite.set_input_files("#i-zf", dateien)
+    seite.wait_for_selector(f"[data-ziel={ziel}]")
+    seite.click(f"[data-ziel={ziel}]")
+    seite.click("#ib button:has-text('Weiter')")
+    seite.wait_for_selector("[data-zaend]")

@@ -1,3 +1,11 @@
+## 1.23.0
+
+- Ein Import für alles: Die App erkennt Bank und Konto, danach wählst du „Eigene“ oder „Gemeinsame“
+- DKB und C24 lassen sich jetzt in beiden Bereichen einlesen. Die App merkt sich das Ziel je Konto
+- Erkennt die App bei einer Bank das Gehalt nicht, tippst du den Eingang einmal an
+- Hinweis, wenn Buchungen schon im anderen Bereich importiert sind
+- Gespeicherte Daten und die Erkennung doppelter Buchungen bleiben unverändert
+
 ## 1.22.0
 
 - Kreditkarte: Einzelne Zahlungen lassen sich auf „Nicht zählen“ stellen, auch schon vor der Abbuchung. Sie senken die Summe der Kreditkarte und die Ausgaben des Monats

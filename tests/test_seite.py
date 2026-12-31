@@ -55,14 +55,16 @@ class SeiteTest(unittest.TestCase):
                 seite.wait_for_selector("#dlg[open]")
                 seite.goto("about:blank")
                 seite.goto(s.url + "#c24")
-                seite.wait_for_selector("#i-pcsv", state="attached")
+                seite.wait_for_selector("#i-zf", state="attached")
                 seite.wait_for_timeout(700)
                 self.assertFalse(seite.evaluate("document.getElementById('dlg').open"))
-                seite.set_input_files("#i-pcsv", [{"name": "c24.csv", "mimeType": "text/csv", "buffer": C24.encode()},
+                seite.set_input_files("#i-zf", [{"name": "c24.csv", "mimeType": "text/csv", "buffer": C24.encode()},
                     {"name": "karte.xlsx", "mimeType": "application/octet-stream", "buffer": KARTE}])
-                seite.wait_for_selector("#ib button")
-                seite.click("#ib button")
+                seite.click("[data-ziel=e]")
+                seite.click("#ib button:has-text('Weiter')")
+                seite.click("#ib button:has-text('übernehmen')")
                 seite.wait_for_selector("[data-eig=aus]")
+                seite.wait_for_timeout(400)  # das Ziel des Kontos wird danach gemerkt
                 docs = s.ruf("api/daten")["docs"]
                 self.assertEqual(docs["eigene/2031"]["m"]["03"], {"ein": 3000, "aus": 150, "inv": 250})
                 karte = next(x for x in docs["privat/2031-03"]["b"] if x.get("t"))

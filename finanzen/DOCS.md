@@ -25,17 +25,37 @@ Kennst du den Anmeldenamen nicht, öffne einfach die App: Die Meldung nennt ihn.
 Den Vornamen später nicht mehr ändern. Unter ihm sind die eigenen Ausgaben gespeichert, mit einem neuen Namen
 beginnt die Person leer.
 
+## Umsätze importieren
+
+In beiden Bereichen führt **Umsätze importieren** zum selben Import:
+
+1. Datei auswählen. Die App erkennt die Bank und zeigt Konto, Zeitraum und Anzahl der Buchungen.
+2. Festlegen, ob die Buchungen zu „Eigene“ oder „Gemeinsame“ gehören. Beim nächsten Mal ist das Ziel für dieses Konto
+   schon ausgewählt, du kannst es aber immer ändern.
+3. Prüfen und übernehmen.
+
+| Bank | Datei | Eigene | Gemeinsame |
+|---|---|:---:|:---:|
+| DKB | Umsatzliste als CSV | ja | ja |
+| C24 | Transaktionen als CSV | ja | ja |
+| Bank Norwegian | Kreditkarte als Excel | ja | nein |
+
+- **Kein Doppeltzählen:** Schon importierte Buchungen erkennt die App. Du kannst dieselbe Datei beliebig oft einlesen.
+- Sind Buchungen schon im anderen Bereich importiert, weist die App darauf hin.
+- Die DKB nennt die Kontonummer teils nur im Dateinamen. Benennst du die Datei um, fragt die App jedes Mal nach dem Ziel.
+- Buchungen in „Gemeinsame“ sehen alle freigeschalteten Personen.
+
 ## Eigene Ausgaben
 
 Je Monat gibt es Einnahmen, Ausgaben und Investieren / Sparen. Du kannst sie von Hand eintragen oder importieren.
 
-### Import aus C24
-
-Exportiere die Transaktionen in C24 als CSV und wähle die Datei unter **C24 und Kreditkarte importieren**.
+### Von Gehalt zu Gehalt
 
 - **Ein Monat reicht von Gehalt zu Gehalt.** Er heißt nach dem Kalendermonat, in dem seine Mitte liegt. Kommt das Gehalt
   Ende Oktober, zählt dieser Zeitraum also zum November.
 - Exportiere vom Tag eines Gehalts bis zum nächsten Gehalt oder bis heute. Mehrere Monate in einer Datei sind möglich.
+- Erkennt die App das Gehalt nicht, fragt sie einmal nach dem richtigen Eingang und merkt sich den Absender für dieses Konto.
+- Mehrere eigene Konten ergänzen sich im selben Monat.
 - **Neue Empfänger** legt dir die App einmal zur Prüfung vor. Beim Übernehmen merkt sie sich deine Zuordnung.
   Ändern kannst du sie unter Einstellungen → Empfänger zuordnen.
 - Bei „Investieren“ werden Ein- und Auszahlungen miteinander verrechnet.
@@ -47,9 +67,9 @@ Freizeit & Restaurant, Verträge, Familie & Geschenke, Sonstiges. Tippe im Monat
 
 ### Kreditkarte aufteilen
 
-Mit dem Excel-Export von Bank Norwegian wird aus der einen Abbuchung bei C24 die Liste der einzelnen Zahlungen.
+Mit dem Excel-Export von Bank Norwegian wird aus der einen Abbuchung auf dem Konto die Liste der einzelnen Zahlungen.
 
-- Wähle die Excel-Dateien zusammen mit der C24-Datei aus oder reiche sie später nach.
+- Wähle die Excel-Dateien zusammen mit der Umsatzliste aus oder reiche sie später nach.
 - Aufgeteilt wird nur, wenn die Summe **auf den Cent** zur Abbuchung passt.
 - Du brauchst meist zwei Dateien: den Monat der Abbuchung und den davor.
 - Noch nicht abgebuchte Zahlungen merkt sich die App und zeigt sie unter **Kreditkarte offen**. Sie zählen erst mit
@@ -63,15 +83,13 @@ Mit dem Excel-Export von Bank Norwegian wird aus der einen Abbuchung bei C24 die
 ### Variabel
 
 Die Kategorien sind Supermarkt, DM, Amazon, Restaurant, Sonstige und Katze. Am einfachsten füllst du sie über
-**Kontoauszug importieren** mit der CSV-Umsatzliste der DKB, am besten für einen ganzen Monat.
+**Umsätze importieren**, am besten mit einem ganzen Kalendermonat.
 
 - Fixkosten und Zahlungseingänge erkennt die App und blendet sie aus. Du findest sie unter „Ausgeblendet“.
 - Unbekannte Händler stehen unter **Bitte prüfen**. Deine Auswahl gilt auch für die nächsten Importe.
 - Rückerstattungen werden von ihrer Kategorie abgezogen.
 - „Nicht gemeinsam“ nimmt eine Buchung aus der Summe.
 - Weicht eine Fixkosten-Buchung vom hinterlegten Betrag ab, bietet die App an, den Betrag oder eine Abrechnung zu übernehmen.
-
-Die Umsatzlisten anderer Banken können andere Spaltennamen haben und werden dann abgelehnt.
 
 ### Fixkosten
 
@@ -152,7 +170,8 @@ Die Daten liegen in `/data/finanzen.db`. Die letzten 2.000 Änderungen stehen mi
 ## Datenschutz
 
 - Bankdateien werden im Browser gelesen und nicht hochgeladen. Gespeichert werden Datum, Name, Betrag und Zuordnung,
-  bei gemerkten Empfängern auch der Verwendungszweck und die letzten vier Stellen der IBAN.
+  bei gemerkten Empfängern und Konten auch der Verwendungszweck, die letzten vier Stellen der IBAN und eine daraus
+  berechnete Kennung.
 - Im Betrieb schickt die App nichts ins Internet. Nur für Installation und Updates lädt Home Assistant Dateien herunter.
 - In der App sieht niemand die eigenen Ausgaben einer anderen Person. Wer Home Assistant als Admin verwaltet, kommt technisch
   aber an alle gespeicherten Daten.
@@ -165,8 +184,13 @@ Die Daten liegen in `/data/finanzen.db`. Die letzten 2.000 Änderungen stehen mi
 
 **Ein Monat fehlt im Schnitt:** Der laufende Kalendermonat zählt erst, wenn er vorbei ist.
 
-**„In der Datei ist kein Gehaltseingang“:** Der C24-Export muss am Tag eines Gehalts beginnen oder an einen schon
+**„In der Datei ist kein Gehaltseingang“:** Die Umsatzliste muss am Tag eines Gehalts beginnen oder an einen schon
 importierten Zeitraum anschließen.
+
+**„Diese Datei kennt die App nicht“:** Unterstützt werden die Banken aus der Tabelle oben. Speichere die Datei nicht vorher
+in Excel um.
+
+**Falscher Bereich gewählt:** Vor dem Übernehmen oben auf „… ändern“ tippen, direkt danach auf „Rückgängig“.
 
 **Eine Buchung ist falsch zugeordnet:** Dieselbe Datei noch einmal einlesen, dort ändern und übernehmen.
 

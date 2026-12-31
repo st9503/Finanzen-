@@ -13,15 +13,17 @@ und wird es mehr als im Vorjahr? Alle Daten bleiben lokal auf deinem Home Assist
 
 ## Was die App kann
 
-- **Eigene Ausgaben**, nur für dich sichtbar: Import aus C24 von Gehalt zu Gehalt, Kategorien, Aufteilung der Kreditkarte
+- **Eigene Ausgaben**, nur für dich sichtbar: von Gehalt zu Gehalt, mit Kategorien und Aufteilung der Kreditkarte
   von Bank Norwegian
-- **Gemeinsame Kosten:** Import der DKB-Umsatzliste mit Kategorievorschlag, Fixkosten mit taggenauem Verlauf, Abrechnungen
+- **Gemeinsame Kosten:** variable Ausgaben mit Kategorievorschlag, Fixkosten mit taggenauem Verlauf, Abrechnungen
+- **Ein Import für alles:** Die App erkennt DKB und C24 (CSV) sowie die Kreditkarte von Bank Norwegian (Excel) und fragt,
+  wohin die Buchungen gehören
 - **Einmaliges:** Urlaube und größere Ausgaben, getrennt von den monatlichen Kosten
 - **Vergleiche:** Monate, Jahresverlauf gegen das Vorjahr, einzelne Kategorien über die Zeit
 - **Sicherung** als Datei, auf Wunsch mit Passwort verschlüsselt
 - Folgt dem Theme von Home Assistant, für Handy und Computer
 
-Die Importe sind auf C24, DKB und Bank Norwegian zugeschnitten. Alles lässt sich auch von Hand eintragen.
+Weitere Banken können dazukommen, wenn eine Beispieldatei vorliegt. Alles lässt sich auch von Hand eintragen.
 
 **[Zum ausführlichen Handbuch](finanzen/DOCS.md)**, auch in Home Assistant im Reiter „Dokumentation“.
 
@@ -47,6 +49,8 @@ Der Quellcode der Seite liegt in `src/`. `finanzen/web/index.html` wird daraus g
 python3 bauen.py
 python3 -m unittest discover tests
 ```
+
+**Neue Bank:** ein Leser in `src/app/07a-banken.js`. Beide Bereiche nutzen ihn dann automatisch.
 
 Die Tests brauchen `cryptography`. Der Browsertest braucht `playwright` und wird sonst übersprungen. Eine neue Version erscheint in Home Assistant,
 sobald `version` in `finanzen/config.yaml` steigt. Dazu gehören ein Eintrag in

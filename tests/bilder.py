@@ -1,7 +1,7 @@
 """Erzeugt die Bilder der Startseite aus rein erfundenen Daten: python3 tests/bilder.py"""
 import math
 from pathlib import Path
-from hilfe import Server
+from hilfe import Server, importiere
 from playwright.sync_api import sync_playwright
 
 ZIEL = Path(__file__).resolve().parent.parent / "bilder"
@@ -58,7 +58,7 @@ def main():
                 t.wait_for_timeout(700)
                 t.screenshot(path=str(ZIEL / f"{name}.png"))
             t.goto(s.url)
-            t.wait_for_selector("[data-pimp]")
+            t.wait_for_selector("[data-zimp]")
             bild("eigene")
             t.click("#tg")
             bild("gemeinsame")
@@ -69,8 +69,7 @@ def main():
             t.click("[data-sub=u]")
             bild("einmalig", "#sub")
             t.click("[data-sub=v]")
-            t.click("[data-imp]")
-            t.set_input_files("#i-csv", {"name": "konto.csv", "mimeType": "text/csv", "buffer": KONTO.encode()})
+            importiere(t, "g", [{"name": "konto.csv", "mimeType": "text/csv", "buffer": KONTO.encode()}])
             t.wait_for_selector("h2:has-text('Bitte prüfen')")
             t.evaluate("document.querySelectorAll('#out h2').forEach(h=>{if(h.textContent.startsWith('Bitte'))h.id='pruefen'})")
             bild("import", "#pruefen")

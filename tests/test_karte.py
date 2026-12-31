@@ -1,5 +1,6 @@
 """Einzelne Kartenzahlungen nicht zählen: von der offenen Zahlung bis zur Abbuchung."""
 import os, unittest
+import hilfe
 from hilfe import Server
 from test_seite import C24, KOPF, sync_playwright, xlsx, zeile
 
@@ -36,13 +37,12 @@ class KartenTest(unittest.TestCase):
                         t.screenshot(path=f"{BILDER}/{n}.png")
 
                 def importiere(*dateien):
-                    t.click("[data-pimp]")
-                    t.set_input_files("#i-pcsv", list(dateien))
+                    hilfe.importiere(t, "e", list(dateien))
                     t.wait_for_selector("#ib button:not([disabled])")
 
                 def uebernehmen():
                     t.click("#ib button")
-                    t.wait_for_selector("[data-pimp]")
+                    t.wait_for_selector("[data-zimp]")
                 s.ruf("api/merge", "anna", {"pfad": "eigene/2020", "daten": {"jahr": 2020}})
                 t.goto(s.url)
                 importiere(csv(C24), karte)

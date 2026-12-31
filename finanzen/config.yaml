@@ -1,5 +1,5 @@
 name: Finanzen
-version: "1.21.1"
+version: "1.22.0"
 slug: finanzen
 url: https://github.com/st9503/Finanzen-
 description: Haushaltsbuch mit eigenen und gemeinsamen Ausgaben, Fixkosten und Krediten. Alle Daten bleiben lokal.

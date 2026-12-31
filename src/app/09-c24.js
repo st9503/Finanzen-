@@ -33,7 +33,7 @@ function pLade(buf){const L=pLese(buf),alt=pAlt(),R=pReg(),Z=pZeit(L.A);if(!L.A.
  for(const b of L.A){b.k=E[b.s]?pRegel(E[b.s].k,b.a):b.k0;const o=alt[b.id];if(o){b.k=o.k;if(o.t)b.t=pKopie(o.t);b.alt=true;b.u=false;if(o.v)b.z1=o.per}
   const q=o?.c?{c:o.c}:AG.has(b.s)&&!b.lohn&&L.A.some(x=>kVor(x).c==='karte')?{c:'karte'}:kVor(b);b.c=q.c;b.ku=!!q.u;b.o=!!b.u||b.ku&&b.k==='aus'}
  const ZZ=Z.filter(z=>L.A.some(b=>pIn(b)===z.key)),neu=z=>!pFertig(z)||pOhne(z);PI={...L,Z:ZZ,E,vor,w:new Set(ZZ.filter(z=>neu(z)||z.offen).map(z=>z.key)),auf:{}}}
-const pIn=b=>b.z1||b.p,pSum=L=>{const f=(...k)=>r2(L.reduce((t,b)=>k.includes(b.k)?t+b.a:t,0));return{ein:f('ein')+0,aus:-f('aus','gem')+0,inv:-f('inv')+0}};
+const pIn=b=>b.z1||b.p,pSum=L=>{const f=(...k)=>r2(L.reduce((t,b)=>k.includes(b.k)?t+kkZaehlt(b):t,0));return{ein:f('ein')+0,aus:-f('aus','gem')+0,inv:-f('inv')+0}};
 const pZeile=({id,d,h,a,k,c,t,p,z1})=>({id,d,h,a,k,...(k==='aus'&&c?{c}:{}),...(t&&k==='aus'?{t:t.map(({d,h,a,c})=>({d,h,a,c}))}:{}),...(z1&&z1!==p?{v:1}:{})});
 function pRechne(P){const ids=new Set(PI.A.map(b=>b.id)),X=PI.A.filter(b=>pIn(b)===P),fremd=(pDoc(P)?.b||[]).filter(b=>!ids.has(b.id)),[y,m]=P.split('-').map(Number);return{X,fremd,s:pSum([...X,...fremd]),y,m,a:mon('e',y,m),weg:PI.A.filter(b=>b.p===P&&pIn(b)!==P)}}
 const PO={gem:'Gemeinsam',inv:'Investieren'},pOpt=k=>PK.map(([q,l])=>`<option value="${q}"${q===k?' selected':''}>${PO[q]||l}</option>`).join('');
@@ -65,7 +65,7 @@ async function pUeber(){if(!PI||busy||!PI.w.size&&!PI.nurK)return;const alt=pAlt
  for(const Y in J){neu.push({pfad:'eigene/'+Y,daten:{jahr:+Y,m:J[Y]}});zur.push({pfad:'eigene/'+Y,daten:{m:JZ[Y]}})}
  for(const[k,d]of Object.entries(docs)){const o=pDoc(k)||{};neu.push({pfad:'privat/'+k,daten:d});zur.push({pfad:'privat/'+k,daten:{von:o.von??null,bis:o.bis??null,b:o.b??null}})}
  const R=pReg(),rn={},rz={};for(const e of Object.values(PI.E))if((e.neu||e.c)&&R[e.s]?.k!==e.k){rn[e.s]={n:e.h,e:e.e4,k:e.k};rz[e.s]=R[e.s]??null}
- const C=kRegeln(),cn={},cz={};for(const b of PI.A.flatMap(b=>b.t&&b.k==='aus'?b.t:[b]))if((b.par||b.k==='aus'&&!AGk(b))&&PI.w.has(pIn(b.par||b))&&(b.kg||b.ku)){const q=kKey(b);if(!(q in cn&&!b.kg)&&C[q]?.c!==b.c){cn[q]={n:b.h,z:kZw(b)||null,c:b.c};cz[q]=C[q]??null}}
+ const C=kRegeln(),cn={},cz={};for(const b of PI.A.flatMap(b=>b.t&&b.k==='aus'?b.t:[b]))if(b.c!=='x'&&(b.par||b.k==='aus'&&!AGk(b))&&PI.w.has(pIn(b.par||b))&&(b.kg||b.ku)){const q=kKey(b);if(!(q in cn&&!b.kg)&&C[q]?.c!==b.c){cn[q]={n:b.h,z:kZw(b)||null,c:b.c};cz[q]=C[q]??null}}
  if(Object.keys(rn).length||Object.keys(cn).length){neu.push({pfad:'privat/regeln',daten:{r:rn,c:cn}});zur.push({pfad:'privat/regeln',daten:{r:rz,c:cz}})}
  const ko=kkRest();if(ko){const o=D.p?.karte||{};neu.push({pfad:'privat/karte',daten:ko});zur.push({pfad:'privat/karte',daten:{o:o.o??null,z:o.z??null,stand:o.stand??null}})}
  if(!neu.length)return;busy=true;
@@ -73,7 +73,7 @@ async function pUeber(){if(!PI||busy||!PI.w.size&&!PI.nurK)return;const alt=pAlt
  try{window.fin.nimm(await window.fin.ruf('api/merge',{aenderungen:neu}));const N=W.map(z=>pMon(z.key)),q=(W.filter(z=>!z.offen).at(-1)||W.at(-1)).key;PI=null;S.t='e';S.y=+q.slice(0,4);S.m=+q.slice(5);view('');try{location.replace('#start')}catch{}
   toast(`${N.length>4?`${N.length} Monate`:N.length>1?N.slice(0,-1).join(', ')+' und '+N.at(-1):N[0]} übernommen`,async()=>{try{window.fin.nimm(await window.fin.ruf('api/merge',{aenderungen:zur}));toast('Rückgängig gemacht')}catch(e){toast(e.message)}})}
  catch(e){toast(e.message)}finally{busy=false}}
-function pBuch(id){const z=pDoc(id),L=z?.b||[],G=PK.map(([k,l,i,c])=>{const Q=L.filter(b=>b.k===k),f=k==='ein'||k==='x'?1:-1;return{k,l,i,c,f,Q,s:r2(Q.reduce((t,b)=>t+f*b.a,0))}}).filter(g=>g.Q.length),mx=Math.max(1,...G.map(g=>Math.abs(g.s)));D_={k:'d'};
+function pBuch(id){const z=pDoc(id),L=(z?.b||[]).flatMap(b=>kkAus(b)?[{...b,a:kkZaehlt(b)},...pFlach([b]).filter(x=>x.k==='x')]:[b]),G=PK.map(([k,l,i,c])=>{const Q=L.filter(b=>b.k===k),f=k==='ein'||k==='x'?1:-1;return{k,l,i,c,f,Q,s:r2(Q.reduce((t,b)=>t+f*b.a,0))}}).filter(g=>g.Q.length),mx=Math.max(1,...G.map(g=>Math.abs(g.s)));D_={k:'d'};
  $('f').innerHTML=`${top_(`Buchungen im ${pMon(id)} ${id.slice(0,4)}`)}<p class="mut" style="margin-top:-12px">${pLang(z.von)} bis ${z.bis?pLang(z.bis):'heute'}, ${dAnz(L.length)}</p><div style="margin-top:12px">${G.map(g=>dZeile(g.i,g.c,g.l,g.s,mx,dNamen(g.Q,g.f),Math.abs(g.s))).join('')}</div>${dZu}`;show()}
 // Zuordnungen in den Einstellungen
 const pAnz=()=>Object.keys(pReg()).length+Object.keys(kRegeln()).length;

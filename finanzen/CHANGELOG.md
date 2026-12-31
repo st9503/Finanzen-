@@ -1,3 +1,8 @@
+## 1.22.0
+
+- Kreditkarte: Einzelne Zahlungen lassen sich auf „Nicht zählen“ stellen, auch schon vor der Abbuchung. Sie senken die Summe der Kreditkarte und die Ausgaben des Monats
+- Die Kategorie offener Kartenzahlungen lässt sich vorab ändern
+
 ## 1.21.1
 
 - Jahresverlauf mit Achse in Euro, Hilfslinien, Markierung des gewählten Monats und Legende direkt über den Linien

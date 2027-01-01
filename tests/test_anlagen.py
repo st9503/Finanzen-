@@ -154,8 +154,18 @@ class AnlagenTest(unittest.TestCase):
                 self.assertNotIn("fehlen", t.inner_text("#head"))
                 # Beide Sichten: 7.800 - 2.400 und mit Abrechnungen 8.040 - 2.490
                 self.assertIn("5.400,00", karte("Ganzes Jahr"))
+                # Alle Jahre: 7.800 + 2.190 Einnahmen, 2.400 + 70 Kosten, 16 Monate
+                g = karte("Insgesamt")
+                for x in ("Januar 2030 bis April 2031", "7.520,00", "9.990,00", "2.470,00", "470,00 € pro Monat", "2.460,00", "10,00"):
+                    self.assertIn(x, g)
+                t.click(".ages [data-ak=hausgeld]")
+                self.assertIn("Hausgeld insgesamt", t.inner_text("#f"))
+                self.assertIn("2030", t.inner_text("#f"))
+                self.assertIn("2031", t.inner_text("#f"))
+                t.click("#dx")
                 t.click("[data-asicht=j]")
                 self.assertIn("5.550,00", karte("Ganzes Jahr"))
+                self.assertEqual(karte("Insgesamt"), g)
                 t.reload()
                 zurueck()
                 self.assertIn("5.550,00", karte("Ganzes Jahr"))

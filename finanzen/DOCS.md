@@ -155,6 +155,9 @@ Trag unter **Mietvertrag** Kaltmiete und Vorauszahlung für Nebenkosten ein, jew
 - **Nach Zahlung** zeigt, was in dem Jahr auf dem Konto ein- und ausging. **Nach Abrechnung** rechnet Abrechnungen dem Jahr zu,
   für das sie gelten. Bis beide Abrechnungen da sind, ist ein Jahr dort vorläufig.
 - **Bleibt an dir hängen** = Hausgeld samt Abrechnung und Abgaben minus tatsächliche Nebenkosten des Mieters.
+- **Insgesamt** unter dem Jahresvergleich zählt alle Jahre zusammen, sobald zwei Jahre Buchungen haben: Überschuss, Einnahmen,
+  Kosten, Rücklage und die Kosten je Kategorie. Der Schnitt pro Monat rechnet nur Monate mit Buchungen. Die Summe ist nach Zahlung
+  und nach Abrechnung gleich, weil Abrechnungen Beträge nur zwischen den Jahren verschieben.
 - Fehlt gegenüber dem Vertrag Miete, steht das oben im Banner der Immobilie.
 
 Die Übersicht ist keine Steuerberechnung. Abschreibung und Kreditzinsen kommen darin nicht vor.

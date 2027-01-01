@@ -1,3 +1,8 @@
+## 1.27.0
+
+- Immobilie: neue Karte „Insgesamt“ unter dem Jahresvergleich mit Überschuss, Einnahmen, Kosten und Rücklage über alle Jahre
+- Dazu die Kosten je Kategorie über alle Jahre. Antippen zeigt die einzelnen Buchungen
+
 ## 1.26.1
 
 - Nur noch ein Knopf zum Eintragen: unten rechts. Er öffnet den im Diagramm gewählten Monat, wenn dort noch nichts steht

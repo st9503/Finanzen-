@@ -75,7 +75,7 @@ details.card summary{font-weight:500;cursor:pointer;min-height:32px;line-height:
 .hae{border-top:1px solid var(--line);padding:10px 0}.hae summary{cursor:pointer;list-style:none}.hae summary::-webkit-details-marker{display:none}.hae b{font-weight:500;overflow-wrap:anywhere}.hae b:last-child{white-space:nowrap}.hae small{color:var(--mut);font-size:14px}.hae .kv:first-of-type{margin-top:8px}.hae .kv{padding-block:5px;padding-left:12px}
 :root[data-d=ha]{--h4:#6cc5b0}.seg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 :root[data-d=ha]{--h5:color-mix(in srgb,var(--t-ink) 22%,var(--t-card));--j1:var(--h1);--j2:var(--h2);--j3:var(--h4)}
-.grau{opacity:.6}.jz{font-size:28px;line-height:36px;margin-top:2px}.jahr .split{margin-block:14px}.jahr .figs b{font-weight:500}
+.ages .split{margin-block:14px}.ages h3{font-size:14px;font-weight:500;margin:20px 0 4px}.grau{opacity:.6}.jz{font-size:28px;line-height:36px;margin-top:2px}.jahr .split{margin-block:14px}.jahr .figs b{font-weight:500}
 @media(min-width:860px){#out:has(.ch)>.card.jahr{grid-column:1/-1;grid-row:4}#out:has(.imp){grid-template-rows:auto auto 1fr auto}#out:has(.ch):not(:has(.imp)){grid-template-rows:auto 1fr}.jahr .figs{justify-content:flex-start;gap:64px}}
 .wk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none}form .li{width:auto;margin-inline:0;padding-inline:0}#f>.pill{margin:4px 0 12px}
 .fp{padding:12px 0;border-top:1px solid var(--line)}.fp:first-of-type{border:0}.fp>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.fp .pill{padding:0 16px}

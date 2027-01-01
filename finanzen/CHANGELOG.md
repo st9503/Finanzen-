@@ -1,3 +1,8 @@
+## 1.26.1
+
+- Nur noch ein Knopf zum Eintragen: unten rechts. Er öffnet den im Diagramm gewählten Monat, wenn dort noch nichts steht
+- „Bearbeiten“ bleibt am Monat, sobald etwas eingetragen ist
+
 ## 1.26.0
 
 - Immobilie: Mietvertrag mit Kaltmiete und Vorauszahlung für Nebenkosten, gültig ab einem Tag. Die App teilt die Miete danach auf und meldet fehlende Miete

@@ -1,3 +1,8 @@
+## 1.28.1
+
+- Karten mit einem Strich oben lassen sich auf dem Handy nach unten wischen und so schließen
+- Hast du schon etwas eingegeben, fragt die App vorher nach
+
 ## 1.28.0
 
 - Das Plus unten rechts bündelt jetzt beides: „Umsätze importieren“ und „Von Hand eintragen“

@@ -104,6 +104,8 @@ html:has(dialog[open]){overflow:hidden}dialog:modal{inset:var(--ob,0px) 0 var(--
 .am{border:1px solid var(--line);display:flex;align-items:center;gap:12px;height:56px;padding:0 24px 0 20px;border-radius:28px;background:var(--card);color:var(--ink);font-weight:500;box-shadow:0 2px 8px #0005;transform-origin:100% 100%;animation:arein .28s cubic-bezier(.05,.7,.1,1) backwards}.am svg{color:var(--ac)}.am:first-child{animation-delay:.06s}@keyframes arein{from{opacity:0;transform:translateY(28px) scale(.7)}}
 .ax{width:56px;height:56px;margin-top:4px;border-radius:28px;background:var(--ac);color:var(--on);display:grid;place-items:center;box-shadow:0 2px 6px #0004}.ax svg{transform:rotate(45deg);animation:adreh .28s cubic-bezier(.05,.7,.1,1)}@keyframes adreh{from{transform:none}}
 #am.zu,#am.zu::backdrop{opacity:0;transition:opacity .12s}
+#dlg{overscroll-behavior:contain}#dlg::backdrop{opacity:var(--za,1);transition:opacity .18s}#dlg.zieht::backdrop{transition:none}
+#vw{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:12px 12px 12px 24px;background:var(--inv);color:var(--oninv);animation:arein .2s backwards}#vw[hidden]{display:none}#vw b{font-weight:500}#vw span{display:flex;margin-left:auto}#vw button{min-height:48px;padding:0 12px;border-radius:24px;font-weight:500;color:var(--invp)}
 </style>
 <script>
 /* Theme von Home Assistant übernehmen. Ingress läuft auf derselben Adresse, daher sind die Theme-Variablen lesbar. */
@@ -138,7 +140,7 @@ addEventListener('resize',messen);messen();setTimeout(messen,600);
 <nav aria-label="Bereiche"><div class="w"><button id="te" aria-pressed="true"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.600 8 7z"/></svg></span>Eigene</button><button id="tg" aria-pressed="false"><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.500"/><path d="M2 20c0-3.900 3.100-6 7-6s7 2.100 7 6z"/><path d="M16 5.200a3.500 3.500 0 0 1 0 6.600M18.500 14.600c2.200.8 3.500 2.700 3.500 5.400" fill="none"/></svg></span>Gemeinsame</button><button id="th" hidden aria-pressed="false"><span><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Energie</button></div></nav>
 <button id="add" aria-label="Eintragen"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>Eintragen</b></button>
 <dialog id="am" aria-label="Hinzufügen"></dialog>
-<dialog id="dlg" aria-labelledby="dt"><form id="f" novalidate></form></dialog>
+<dialog id="dlg" aria-labelledby="dt"><form id="f" novalidate></form><div id="vw" role="alertdialog" aria-labelledby="vt" hidden><b id="vt">Eingaben verwerfen?</b><span><button type="button" data-vz>Weiter bearbeiten</button><button type="button" data-vj>Verwerfen</button></span></div></dialog>
 <div id="ib" hidden><p role="status" hidden></p><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><b></b></button></div><div id="toast" role="status" hidden><span></span><button type="button">Rückgängig</button></div>
 <script>
 /* Speicherschicht für Home Assistant: gleiche Schnittstelle wie in der Web-App, Daten liegen im Add-on */
@@ -881,6 +883,27 @@ function zuMenu(){const m=$('am');if(!m.open||m.classList.contains('zu'))return;
 $('am').addEventListener('close',()=>{$('add').style.visibility=''});
 // Auswahl: erst schließen, dann handeln. Den Import startet der Klick auf data-zimp selbst
 $('am').addEventListener('click',e=>{const b=e.target.closest('.am');if(!b)return zuMenu();$('am').close();if('hand'in b.dataset)vonHand()});
+// Karten mit Strich nach unten wischen. Angefangene Eingaben gehen dabei nicht ohne Rückfrage verloren
+{const d=$('dlg'),f=$('f'),q=$('vw');let g=null,neu=false,zuT=0;
+ const merke=()=>{if(f.querySelector('.pri'))neu=true},
+  los=()=>{d.style.translate='';d.style.transition='';d.style.removeProperty('--za');d.classList.remove('zieht')},
+  fort=()=>{if(!d.open||zuT)return;q.hidden=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return d.close();d.style.transition='translate .18s ease-in';d.style.translate='0 110%';d.style.setProperty('--za','0');zuT=setTimeout(()=>d.close(),180)},
+  zurueck=()=>{d.style.transition='translate .25s cubic-bezier(.2,0,0,1)';d.style.translate='0 0';d.style.setProperty('--za','1')};
+ f.addEventListener('input',e=>{if(!/^i-[my]$/.test(e.target.id))merke()});
+ f.addEventListener('click',e=>{if(e.target.closest('[data-xi],[data-xplus],[data-xw],[data-xart]'))merke()});
+ d.addEventListener('close',()=>{clearTimeout(zuT);zuT=0;neu=false;g=null;q.hidden=true;los()});
+ d.addEventListener('touchstart',e=>{g=null;if(e.touches.length>1||zuT||q.contains(e.target)||getComputedStyle(f,'::before').display==='none'||e.target.closest('input,select,textarea'))return;
+  const t=e.touches[0];g={x:t.clientX,y:t.clientY,kopf:!!e.target.closest('.dk,h2')||t.clientY-f.getBoundingClientRect().top<48,el:e.target,an:false,w:0,P:[]}},{passive:true});
+ d.addEventListener('touchmove',e=>{if(!g)return;if(e.touches.length>1){if(g.an)zurueck();g=null;return}const t=e.touches[0],y=t.clientY-g.y,x=t.clientX-g.x;
+  if(!g.an){if(Math.hypot(x,y)<3)return;let oben=d.scrollTop<=0;for(let n=g.el;n&&n!==d;n=n.parentElement)if(n.scrollTop>0)oben=false;
+   if(y<=Math.abs(x)||!e.cancelable||!(g.kopf||oben)){g=null;return}g.an=true;d.classList.add('zieht')}
+  e.preventDefault();g.w=Math.max(0,y);g.P.push([e.timeStamp,t.clientY]);while(g.P.length>2&&e.timeStamp-g.P[0][0]>90)g.P.shift();
+  d.style.transition='none';d.style.translate=`0 ${g.w}px`;d.style.setProperty('--za',Math.max(.15,1-g.w/d.offsetHeight))},{passive:false});
+ const ende=e=>{const a=g;g=null;if(!a?.an)return;const[p]=a.P,l=a.P.at(-1),v=e.timeStamp-l[0]<90&&l[0]>p[0]?(l[1]-p[1])/(l[0]-p[0]):0;
+  if(e.type==='touchcancel'||busy||!(a.w>d.offsetHeight/4&&v>-.3||v>.5&&a.w>30))return zurueck();
+  if(!neu)return fort();zurueck();q.hidden=false;q.querySelector('[data-vz]').focus({preventScroll:true})};
+ d.addEventListener('touchend',ende);d.addEventListener('touchcancel',ende);
+ q.addEventListener('click',e=>{if(e.target.closest('[data-vj]'))fort();else if(e.target.closest('[data-vz]'))q.hidden=true})}
 // Beträge mit Verlauf: v = {"JJJJ-MM-TT": {b: Betrag, t: Turnus, e: beendet}}. Ohne v gilt der Betrag von Anfang an.
 const B0='2000-01-01',iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,ymS=(y,m)=>y+'-'+pad(m),heuteS=()=>iso(new Date),tP=(k,n)=>iso(new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)+n)),tL=k=>`${+k.slice(8)}. ${MN[+k.slice(5,7)-1]} ${k.slice(0,4)}`,tT=k=>`${+k.slice(8)}. ${MN[+k.slice(5,7)-1].slice(0,3)} ${k.slice(0,4)}`,istT=k=>/^20\d\d-\d\d-\d\d$/.test(k);
 const voll=k=>k.length===7?k+'-01':k;// Version 1.8.0 speicherte nur Monate
@@ -962,7 +985,7 @@ function versorger(A){const R=[...Object.entries(D.r?.f||{}).map(([s,p])=>[s,p])
  for(const b of A){if(b.karte||b.pp||b.fid||b.alt||D.r?.r?.[schluessel(b)]||b.a>0&&!b.u)continue;const w=worte(schluessel(b)),t=R.find(([v])=>v.some(x=>w.includes(x)));if(t){b.abr=t[1];b.k='h';b.u=false;b.g='abr'}}}
 // Bleibt bei einem Update der Seite erhalten
 const vals=()=>Object.fromEntries([...$('f').querySelectorAll('input,select')].map(i=>[i.id,i.type==='checkbox'?i.checked:i.value]));
-{let t=setInterval(()=>{if(window.fin.gesperrt)clearInterval(t);if(window.fin.person){clearInterval(t);if(window.fin.leer&&!S.v&&!$('dlg').open)openDaten()}},300)}
+{let t=setInterval(()=>{if(window.fin.gesperrt)clearInterval(t);if(window.fin.person){clearInterval(t);if(window.fin.leer&&!S.v&&!$('dlg').open&&!$('am').open)openDaten()}},300)}
 window.claude?.hot?.snapshot?.(()=>({S,d:D_&&{...D_,v:vals()}}));
 let pend=null;
 function restore(){if(!pend||!D[pend.t||'g']||!D.f&&pend.k==='f'||!D.k&&pend.k==='l'||!D.w&&pend.k==='w')return;const p=pend;pend=null;p.k==='m'?openMonth(p.t,p.y,p.m):p.k==='l'?openLoan(p.id):p.k==='w'?openHolz(p.y,p.c):openFix(p.id);for(const[i,v]of Object.entries(p.v)){const x=$(i);if(x)typeof v==='boolean'?x.checked=v:x.value=v}total()}

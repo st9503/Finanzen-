@@ -20,6 +20,9 @@ personen:
 3. Auf der Seite „Info“ am besten „Watchdog“ und „In Seitenleiste anzeigen“ einschalten.
 4. Die App öffnen und den ersten Monat eintragen oder importieren.
 
+Auf dem Handy schließt du Karten mit einem Strich oben, indem du sie nach unten wischst. Hast du schon etwas eingegeben,
+fragt die App vorher nach.
+
 Kennst du den Anmeldenamen nicht, öffne einfach die App: Die Meldung nennt ihn.
 
 Den Vornamen später nicht mehr ändern. Unter ihm sind die eigenen Ausgaben gespeichert, mit einem neuen Namen

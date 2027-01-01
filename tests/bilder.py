@@ -70,7 +70,7 @@ def main():
                 t.wait_for_timeout(700)
                 t.screenshot(path=str(ZIEL / f"{name}.png"))
             t.goto(s.url)
-            t.wait_for_selector("[data-zimp]")
+            t.wait_for_selector("#add[aria-haspopup]")
             bild("eigene")
             t.click("[data-es=a]")
             bild("anlagen")

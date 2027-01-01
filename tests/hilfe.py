@@ -36,9 +36,15 @@ class Server:
         self.ordner.cleanup()
 
 
+def oeffne_import(seite):
+    """Import über das Menü am Knopf unten rechts. Das Menü gibt es erst, wenn die Daten geladen sind."""
+    seite.click("#add[aria-haspopup]")
+    seite.click("#am [data-zimp]")
+
+
 def importiere(seite, ziel, dateien):
     """Zentraler Import bis zur Prüfung: Dateien wählen, Ziel festlegen, weiter."""
-    seite.click("[data-zimp]")
+    oeffne_import(seite)
     seite.set_input_files("#i-zf", dateien)
     seite.wait_for_selector(f"[data-ziel={ziel}]")
     seite.click(f"[data-ziel={ziel}]")

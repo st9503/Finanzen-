@@ -25,6 +25,7 @@ class EintragenTest(unittest.TestCase):
                         self.assertEqual(t.locator("#out .pill[data-ed]").count(), 0 if offen else 1)
                         self.assertEqual(t.locator("#out button:has-text('Eintragen')").count(), 0)
                         t.click("#add")
+                        t.click("[data-hand]")
                         # Leerer Monat: genau dieser. Sonst wie bisher der laufende
                         self.assertEqual(t.input_value('#i-y') + '-' + t.input_value('#i-m'), f"2031-{4 if offen else 5}")
                         t.click("#f [data-x]")
@@ -32,6 +33,31 @@ class EintragenTest(unittest.TestCase):
                     t.click("#out .pill[data-ed]")
                     self.assertEqual(t.input_value('#i-m'), '3')
                     t.click("#f [data-x]")
+                # Menü: schließen mit Kreuz, daneben und Zurück, Import startet, ohne Import kein Menü
+                offen = lambda: t.evaluate("document.querySelector('#am').open")
+                self.assertEqual(t.locator("#out [data-zimp]").count(), 0)
+                for zu in (lambda: t.click(".ax"), lambda: t.mouse.click(40, 200), lambda: t.keyboard.press("Escape")):
+                    t.click("#add")
+                    self.assertTrue(offen())
+                    zu()
+                    t.wait_for_selector("#am", state="hidden")
+                    t.wait_for_selector("#add")
+                t.click("#add")
+                t.click("#am [data-zimp]")
+                t.wait_for_selector("#i-zf", state="attached")
+                self.assertFalse(offen())
+                t.click("#bk")
+                for teil in ("f", "u"):
+                    t.click(f"[data-sub={teil}]")
+                    t.click("#add")
+                    self.assertFalse(offen())
+                    t.wait_for_selector("#f [data-x]")
+                    t.click("#dx")
+                # Ohne Daten steht der Import weiter offen da
+                t.click("#te")
+                s.ruf("api/merge", "anna", {"pfad": "eigene/2031", "daten": {"m": {"03": None, "05": None}}})
+                t.reload()
+                t.wait_for_selector("#out [data-zimp]")
                 self.assertEqual(fehler, [])
                 b.close()
         finally:

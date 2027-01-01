@@ -1,3 +1,9 @@
+## 1.28.0
+
+- Das Plus unten rechts bündelt jetzt beides: „Umsätze importieren“ und „Von Hand eintragen“
+- Der große Import-Knopf steht nur noch da, solange ein Bereich leer ist
+- Fixkosten, Einmalig, Kredite und Kaminholz öffnen wie bisher direkt das Formular
+
 ## 1.27.0
 
 - Immobilie: neue Karte „Insgesamt“ unter dem Jahresvergleich mit Überschuss, Einnahmen, Kosten und Rücklage über alle Jahre

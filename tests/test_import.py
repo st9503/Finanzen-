@@ -1,6 +1,6 @@
 """Zentraler Import: Bank und Konto erkennen, Ziel wählen, nichts doppelt zählen. Alle Daten sind erfunden."""
 import json, os, unittest
-from hilfe import Server, importiere
+from hilfe import Server, importiere, oeffne_import
 from test_seite import C24, KARTE, sync_playwright
 
 BILDER = os.environ.get("FIN_BILDER")
@@ -38,7 +38,7 @@ class ImportTest(unittest.TestCase):
         self.t.on("pageerror", lambda e: self.fehler.append(str(e)))
         self.s.ruf("api/merge", "anna", {"pfad": "eigene/2020", "daten": {"jahr": 2020}})
         self.t.goto(self.s.url)
-        self.t.wait_for_selector("[data-zimp]")
+        self.t.wait_for_selector("#add[aria-haspopup]")
 
     def tearDown(self):
         self.b.close()
@@ -56,11 +56,11 @@ class ImportTest(unittest.TestCase):
 
     def uebernehmen(self):
         self.t.click("#ib button:has-text('übernehmen')")
-        self.t.wait_for_selector("[data-zimp]")
+        self.t.wait_for_selector("#add[aria-haspopup]")
         self.t.wait_for_timeout(300)
 
     def waehle(self, *dateien):
-        self.t.click("[data-zimp]")
+        oeffne_import(self.t)
         self.t.set_input_files("#i-zf", list(dateien))
 
     def test_gemeinsame_und_gemerktes_ziel(self):
@@ -155,7 +155,7 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(self.docs().keys(), {"eigene/2020"})
         # Abbrechen mit dem Pfeil lässt nichts zurück
         t.click("#bk")
-        t.wait_for_selector("[data-zimp]")
+        t.wait_for_selector("#add[aria-haspopup]")
         self.assertEqual(self.docs().keys(), {"eigene/2020"})
         self.assertEqual(t.evaluate("document.documentElement.scrollWidth"), 390)
 

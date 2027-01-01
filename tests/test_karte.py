@@ -42,7 +42,7 @@ class KartenTest(unittest.TestCase):
 
                 def uebernehmen():
                     t.click("#ib button")
-                    t.wait_for_selector("[data-zimp]")
+                    t.wait_for_selector("#add[aria-haspopup]")
                 s.ruf("api/merge", "anna", {"pfad": "eigene/2020", "daten": {"jahr": 2020}})
                 t.goto(s.url)
                 importiere(csv(C24), karte)

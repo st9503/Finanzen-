@@ -1,6 +1,6 @@
 """Vermietete Immobilie: anlegen, importieren, zuordnen, auswerten. Alle Daten sind erfunden."""
 import json, unittest
-from hilfe import Server
+from hilfe import Server, oeffne_import
 from test_import import KONTO_A, dkb
 from test_seite import sync_playwright
 
@@ -29,13 +29,13 @@ class AnlagenTest(unittest.TestCase):
                 zeile = lambda x: t.locator(".bu", has_text=x).locator("select")
 
                 def waehle(zeilen):
-                    t.click("[data-zimp]")
+                    oeffne_import(t)
                     t.set_input_files("#i-zf", [dkb(KONTO_A, *zeilen)])
                     t.wait_for_selector("[data-ziel]")
 
                 def uebernehmen():
                     t.click("#ib button:has-text('übernehmen')")
-                    t.wait_for_selector("[data-zimp]")
+                    t.wait_for_selector("#add[aria-haspopup]")
                     t.wait_for_timeout(300)
                 t.goto(s.url)
                 # Direkt aus dem Import heraus anlegen
@@ -73,6 +73,7 @@ class AnlagenTest(unittest.TestCase):
                 t.click("#dx")
                 self.assertIn("1.205,00", t.inner_text("#head"))
                 t.click("#add")
+                t.click("[data-hand]")
                 t.fill("#i-name", "Handwerker")
                 t.fill("#i-ahb", "105")
                 t.click("#f .pri")

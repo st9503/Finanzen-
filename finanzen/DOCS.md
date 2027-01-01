@@ -27,7 +27,7 @@ beginnt die Person leer.
 
 ## Umsätze importieren
 
-In beiden Bereichen führt **Umsätze importieren** zum selben Import:
+Tippe unten rechts auf das Plus und dann auf **Umsätze importieren**. Ist ein Bereich noch leer, steht der Knopf dort auch direkt auf der Seite.
 
 1. Datei auswählen. Die App erkennt die Bank und zeigt Konto, Zeitraum und Anzahl der Buchungen.
 2. Festlegen, ob die Buchungen zu „Eigene“, „Gemeinsame“ oder einer Immobilie gehören. Beim nächsten Mal ist das Ziel für dieses Konto
@@ -51,7 +51,7 @@ In beiden Bereichen führt **Umsätze importieren** zum selben Import:
 
 ## Eigene Ausgaben
 
-Je Monat gibt es Einnahmen, Ausgaben und Investieren / Sparen. Du kannst sie von Hand eintragen oder importieren.
+Je Monat gibt es Einnahmen, Ausgaben und Investieren / Sparen. Über das Plus unten rechts kannst du sie von Hand eintragen oder importieren.
 
 ### Von Gehalt zu Gehalt
 
@@ -134,7 +134,7 @@ Unter **Eigene → Anlagen** siehst du, was von der Miete übrig bleibt. Den Ber
 - **Überschuss** = Einnahmen minus Kosten, nach dem **Tag der Zahlung**. Eine Nachzahlung für das Vorjahr zählt also in dem
   Jahr, in dem sie eingeht.
 - Erstattungen, etwa von der Hausverwaltung, senken die Kosten ihrer Kategorie.
-- Zahlungen von einem anderen Konto trägst du mit **Eintragen** von Hand nach.
+- Zahlungen von einem anderen Konto trägst du über das Plus und **Von Hand eintragen** nach.
 - Tippe auf eine Kategorie, um einzelne Buchungen umzusortieren.
 - Zusätzlich zu Datum, Name und Betrag wird hier der Verwendungszweck gespeichert, ohne IBAN.
 

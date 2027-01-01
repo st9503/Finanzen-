@@ -32,6 +32,7 @@ class EinmaligTest(unittest.TestCase):
                     t.wait_for_selector("#dlg", state="hidden")
                 t.goto(s.url)
                 t.click("#tg")
+                t.wait_for_selector("#head .big:has-text('€')")  # erst wenn die Daten geladen sind
                 kopf = t.inner_text("#head .big")
                 t.click("[data-sub=u]")
                 bild("1-leer")
